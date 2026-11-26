@@ -1,0 +1,31 @@
+x-live: &live
+  DATA_SOURCE: live
+  DEMO_ACCESS: "false"
+  SESSION_SECURE: "true"
+  PUBLIC_BASE_URL: https://${PUBLIC_HOST:?set PUBLIC_HOST to your public DNS name}
+  SMTP_HOST: ${SMTP_HOST:?set the production SMTP host}
+  MAIL_FROM: ${MAIL_FROM:?set the sender address}
+services:
+  api:
+    environment: *live
+  worker:
+    environment: *live
+  web:
+    profiles: ["development"]
+  mailpit:
+    profiles: ["development"]
+  caddy:
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?set PUBLIC_HOST}
+    ports: !override
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - ./infra/Caddyfile.production:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    healthcheck:
+      test: ["CMD","wget","-qO","/dev/null","http://127.0.0.1:8090/readyz"]
+volumes:
+  caddydata:
+  caddyconfig:

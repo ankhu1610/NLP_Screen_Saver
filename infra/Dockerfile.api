@@ -1,0 +1,15 @@
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PATH="/app/backend/.venv/bin:$PATH" UV_LINK_MODE=copy
+WORKDIR /app/backend
+RUN pip install --no-cache-dir uv==0.13.10 && useradd --create-home --uid 10001 screener
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY backend/screener ./screener
+COPY backend/alembic ./alembic
+COPY backend/alembic.ini .
+COPY catalog /app/catalog
+COPY tools/mailpit_gate.py tools/role_gate.py /app/tools/
+RUN mkdir -p /app/data/raw && chown -R screener:screener /app/data
+USER screener
+EXPOSE 8000
+CMD ["python","-m","screener.serve"]

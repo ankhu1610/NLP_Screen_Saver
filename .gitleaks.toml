@@ -1,0 +1,6 @@
+title = "NL Screener"
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Generated dependencies, local runtime state, and the supplied binary plan"
+paths = ['''(^|/)(node_modules|\.venv|\.tools|\.cache|\.mypy_cache|\.pytest_cache|dist|data/raw|data/local)/''','''\.pdf$''']

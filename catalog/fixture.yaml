@@ -1,0 +1,40 @@
+- {name: "Aster Logic", sector: "Information Technology", debt: 0.12}
+- {name: "Meridian Pharma", sector: "Healthcare", debt: 0.23}
+- {name: "Indigo Circuits", sector: "Information Technology", debt: 0.32}
+- {name: "Saral Consumer", sector: "Fast Moving Consumer Goods", debt: 0.42}
+- {name: "Veda Engineering", sector: "Capital Goods", debt: 0.18}
+- {name: "Northstar Systems", sector: "Information Technology", debt: 0.48}
+- {name: "Aranya Digital", sector: "Information Technology", debt: 0.52}
+- {name: "Orchid Biosciences", sector: "Healthcare", debt: 0.19}
+- {name: "Verdant Foods", sector: "Fast Moving Consumer Goods", debt: 0.22}
+- {name: "Ganga Bank", sector: "Financial Services", debt: 6.3}
+- {name: "Harbor Finance", sector: "Financial Services", debt: 7.5}
+- {name: "Eastgate Credit", sector: "Financial Services", debt: 5.8}
+- {name: "Pioneer Bank", sector: "Financial Services", debt: 8.1}
+- {name: "Kaveri Materials", sector: "Metals & Mining", debt: 1.37}
+- {name: "Dawn Chemicals", sector: "Chemicals", debt: 1.56}
+- {name: "Prism Labs", sector: "Healthcare", debt: 1.75}
+- {name: "Copperline Metals", sector: "Metals & Mining", debt: 1.94}
+- {name: "Zephyr Retail", sector: "Consumer Services", debt: 2.13}
+- {name: "Beacon Auto", sector: "Automobile and Auto Components", debt: 0.61}
+- {name: "Saffron Power", sector: "Power", debt: 0.80}
+- {name: "Trident Software", sector: "Information Technology", debt: 0.99}
+- {name: "Cobalt Health", sector: "Healthcare", debt: 1.18}
+- {name: "Lotus Packaging", sector: "Capital Goods", debt: 1.37}
+- {name: "Navya Networks", sector: "Information Technology", debt: 1.56}
+- {name: "Evergreen Foods", sector: "Fast Moving Consumer Goods", debt: 1.75}
+- {name: "Summit Metals", sector: "Metals & Mining", debt: 1.94}
+- {name: "Violet Biotech", sector: "Healthcare", debt: 2.13}
+- {name: "Cedar Realty", sector: "Realty", debt: 0.61}
+- {name: "Aurora Systems", sector: "Information Technology", debt: 0.80}
+- {name: "Riverbend Motors", sector: "Automobile and Auto Components", debt: 0.99}
+- {name: "Monsoon Paints", sector: "Consumer Durables", debt: 1.18}
+- {name: "Keystone Cement", sector: "Construction Materials", debt: 1.37}
+- {name: "Juniper Pharma", sector: "Healthcare", debt: 1.56}
+- {name: "Nimbus Textiles", sector: "Textiles", debt: 1.75}
+- {name: "Amber Energy", sector: "Oil Gas & Consumable Fuels", debt: 1.94}
+- {name: "Pacific Devices", sector: "Consumer Durables", debt: 2.13}
+- {name: "Silverline Hotels", sector: "Consumer Services", debt: 0.61}
+- {name: "Vista Logistics", sector: "Services", debt: 0.80}
+- {name: "Pinnacle Auto", sector: "Automobile and Auto Components", debt: 0.99}
+- {name: "Delta Industries", sector: "Capital Goods", debt: 1.18}

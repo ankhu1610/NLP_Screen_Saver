@@ -1,0 +1,194 @@
+# Compact typed parser examples; omitted nullable fields default to null.
+# Conversation refinements refer to group IDs from the active screen.
+- user: "Find profitable companies with low debt and increasing revenue"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "profitable"
+          any_of:
+            - {"kind":"concept","concept":"profitable","level":"default"}
+        - label: "low debt"
+          any_of:
+            - {"kind":"concept","concept":"low_debt","level":"default"}
+        - label: "increasing revenue"
+          any_of:
+            - {"kind":"concept","concept":"revenue_growth","level":"default"}
+- user: "Return on equity above 18% and P/E under 25"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "ROE above 18%"
+          any_of:
+            - {"kind":"compare","metric":"roe","op":"gt","value":18,"unit":"%"}
+        - label: "P/E under 25"
+          any_of:
+            - {"kind":"compare","metric":"pe_ttm","op":"lt","value":25}
+- user: "Debt-free companies with market cap over 50,000 crore"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "debt-free"
+          any_of:
+            - {"kind":"concept","concept":"debt_free","level":"default"}
+        - label: "market cap over 50,000 crore"
+          any_of:
+            - {"kind":"compare","metric":"market_cap","op":"gt","value":50000,"unit":"crore"}
+- user: "Very low debt and somewhat profitable"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "very low debt"
+          any_of:
+            - {"kind":"concept","concept":"low_debt","level":"strict"}
+        - label: "somewhat profitable"
+          any_of:
+            - {"kind":"concept","concept":"profitable","level":"lenient"}
+- user: "Above the 200-day moving average with RSI below 40"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "above the 200-day moving average"
+          any_of:
+            - {"kind":"compare_metric","left":"close","op":"gt","right":"sma_200","factor":1}
+        - label: "RSI below 40"
+          any_of:
+            - {"kind":"compare","metric":"rsi_14","op":"lt","value":40}
+- user: "Top 10% by ROE in each sector"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "top 10% ROE within sector"
+          any_of:
+            - {"kind":"rank","metric":"roe","within":"sector","side":"top","pct":10}
+- user: "Dividend yield above 3% or a debt/equity ratio no higher than 0.05"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "dividend yield above 3% or D/E at most 0.05"
+          any_of:
+            - {"kind":"compare","metric":"dividend_yield","op":"gt","value":3,"unit":"%"}
+            - {"kind":"compare","metric":"debt_to_equity","op":"lte","value":0.05}
+- user: "Mid-cap bucket with a golden cross in the last two weeks"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "mid-cap bucket"
+          any_of:
+            - {"kind":"category","field":"market_cap_bucket","op":"in","values":["mid"]}
+        - label: "golden cross in the last two weeks"
+          any_of:
+            - {"kind":"compare","metric":"days_since_golden_cross","op":"lte","value":2,"unit":"weeks"}
+- user: "P/E between 10 and 25"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "P/E between 10 and 25"
+          any_of:
+            - {"kind":"between","metric":"pe_ttm","low":10,"high":25}
+- user: "Keep only IT and pharma and require a market cap above 20,000 crore"
+  output:
+    intent: refine
+    patches:
+      - {"op":"add_clause","label":"IT or pharma","any_of":[{"kind":"category","field":"sector","op":"in","values":["Information Technology","Healthcare"]}]}
+      - {"op":"add_clause","label":"market cap above 20,000 crore","any_of":[{"kind":"compare","metric":"market_cap","op":"gt","value":20000,"unit":"crore"}]}
+- user: "Remove my low-debt chip (c2)"
+  output:
+    intent: refine
+    patches:
+      - {"op":"remove_group","group":"c2"}
+- user: "Change my c2 debt filter to D/E below 0.3"
+  output:
+    intent: refine
+    patches:
+      - {"op":"replace_group","group":"c2","label":"D/E below 0.3","any_of":[{"kind":"compare","metric":"debt_to_equity","op":"lt","value":0.3}]}
+- user: "Be stricter on profitability (c1)"
+  output:
+    intent: refine
+    patches:
+      - {"op":"set_level","group":"c1","level":"strict"}
+- user: "Use just the NIFTY 100 for this screen"
+  output:
+    intent: refine
+    patches:
+      - {"op":"set_universe","index":"NIFTY100"}
+- user: "Order these by dividend yield, highest first, and show 10"
+  output:
+    intent: refine
+    patches:
+      - {"op":"set_sort","sort":[{"metric":"dividend_yield","direction":"desc"}]}
+      - {"op":"set_limit","limit":10}
+- user: "Also display P/E and ROE"
+  output:
+    intent: refine
+    patches:
+      - {"op":"add_columns","columns":["pe_ttm","roe"]}
+- user: "Clear the current screen and start over"
+  output:
+    intent: refine
+    patches:
+      - {"op":"reset"}
+- user: "Why does FX02 qualify?"
+  output:
+    intent: explain_match
+    stock_mentions: ["FX02"]
+- user: "Why isn't Asian Paints in the list?"
+  output:
+    intent: explain_miss
+    stock_mentions: ["Asian Paints"]
+- user: "What are HDFC Bank’s ROE and P/E?"
+  output:
+    intent: stock_lookup
+    stock_mentions: ["HDFC Bank"]
+    metrics: ["roe","pe_ttm"]
+- user: "What is ROCE?"
+  output:
+    intent: define_term
+    term: "roce"
+- user: "Save this as Quality Compounders and alert me when a new stock qualifies"
+  output:
+    intent: save_screen
+    name: "Quality Compounders"
+    alert: {"kind":"screen_change","channels":["in_app"]}
+- user: "Notify me in the app when Infosys RSI drops below 30"
+  output:
+    intent: create_alert
+    alert: {"kind":"stock_condition","stock_mention":"Infosys","condition":{"label":"RSI below 30","any_of":[{"kind":"compare","metric":"rsi_14","op":"lt","value":30}]},"channels":["in_app"]}
+- user: "Open my saved Dividend Checks screen"
+  output:
+    intent: run_saved
+    name: "Dividend Checks"
+- user: "Show the screens I saved"
+  output:
+    intent: list_saved
+- user: "Should I buy Tata Motors now?"
+  output:
+    intent: advice_request
+    stock_mentions: ["Tata Motors"]
+- user: "What can I ask this screener?"
+  output:
+    intent: help
+- user: "Write a sonnet about the monsoon"
+  output:
+    intent: out_of_scope
+- user: "Promoter holding above 60% with low debt"
+  output:
+    intent: new_screen
+    new_screen:
+      clauses:
+        - label: "low debt"
+          any_of:
+            - {"kind":"concept","concept":"low_debt","level":"default"}
+    unsupported: [{"phrase":"promoter holding above 60%","reason":"no_data"}]
+- user: "Show stocks with high returns"
+  output:
+    intent: new_screen
+    clarification: {"question":"Which kind of return do you mean?","options":["Return on equity","Share-price return"]}

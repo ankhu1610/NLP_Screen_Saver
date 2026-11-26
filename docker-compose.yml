@@ -1,0 +1,105 @@
+name: nl-stock-screener
+x-api-env: &api-env
+  RUNTIME_MODE: compose
+  DATA_SOURCE: ${DATA_SOURCE:-fixture}
+  DATABASE_URL_APP: postgresql+psycopg://screener_app:${APP_DB_PASSWORD:?run make configure}@db/screener
+  DATABASE_URL_RO: postgresql+psycopg://screener_ro:${RO_DB_PASSWORD:?run make configure}@db/screener
+  REDIS_URL: redis://redis:6379/0
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  LLM_MODEL_PARSER: ${LLM_MODEL_PARSER:-gpt-6.2-sol}
+  LLM_EFFORT_PARSER: ${LLM_EFFORT_PARSER:-low}
+  LLM_DAILY_CAP_PER_USER: ${LLM_DAILY_CAP_PER_USER:-300}
+  LLM_MONTHLY_BUDGET_USD: ${LLM_MONTHLY_BUDGET_USD:-20}
+  LLM_INPUT_USD_PER_MILLION: ${LLM_INPUT_USD_PER_MILLION:-2}
+  LLM_CACHED_USD_PER_MILLION: ${LLM_CACHED_USD_PER_MILLION:-0.1}
+  LLM_OUTPUT_USD_PER_MILLION: ${LLM_OUTPUT_USD_PER_MILLION:-10}
+  OPERATOR_EMAIL: ${OPERATOR_EMAIL:-}
+  DEMO_ACCESS: ${DEMO_ACCESS:-true}
+  SESSION_SECURE: ${SESSION_SECURE:-false}
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  UNSUBSCRIBE_SECRET: ${UNSUBSCRIBE_SECRET:?run make configure}
+  SMTP_HOST: ${SMTP_HOST:-mailpit}
+  SMTP_PORT: ${SMTP_PORT:-1025}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+  MAIL_FROM: ${MAIL_FROM:-screener@localhost}
+  TZ: Asia/Kolkata
+x-check: &check
+  interval: 5s
+  timeout: 4s
+  retries: 18
+  start_period: 8s
+services:
+  db:
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_USER: screener_owner
+      POSTGRES_DB: screener
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make configure}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run make configure}
+      RO_DB_PASSWORD: ${RO_DB_PASSWORD:?run make configure}
+      ETL_DB_PASSWORD: ${ETL_DB_PASSWORD:?run make configure}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      <<: *check
+      test: ["CMD","pg_isready","-U","screener_owner","-d","screener"]
+  redis:
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: redis
+    command: ["redis-server","--appendonly","yes"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      <<: *check
+      test: ["CMD","redis-cli","ping"]
+  api:
+    build: {context: ., dockerfile: infra/Dockerfile.api}
+    image: nl-screener-api:local
+    environment: *api-env
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      <<: *check
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://localhost:8000/healthz',timeout=2)"]
+  worker:
+    image: nl-screener-api:local
+    build: {context: ., dockerfile: infra/Dockerfile.api}
+    environment:
+      <<: *api-env
+      DATABASE_URL_ETL: postgresql+psycopg://screener_etl:${ETL_DB_PASSWORD:?run make configure}@db/screener
+    command: ["python","-m","screener.worker"]
+    volumes: ["rawdata:/app/data/raw"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *check
+      test: ["CMD","python","-m","screener.worker","--check"]
+  web:
+    build: {context: ., dockerfile: infra/Dockerfile.web, target: dev}
+    environment: {API_PROXY_TARGET: "http://api:8000"}
+    ports: ["127.0.0.1:${WEB_DEV_PORT:-5173}:5173"]
+    healthcheck:
+      <<: *check
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:5173').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+  mailpit:
+    image: axllent/mailpit:latest@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e
+    user: "1000:1000"
+    ports: ["127.0.0.1:${MAILPIT_PORT:-8025}:8025"]
+    healthcheck:
+      <<: *check
+      test: ["CMD","/mailpit","readyz"]
+  caddy:
+    build: {context: ., dockerfile: infra/Dockerfile.web, target: gateway}
+    ports: ["127.0.0.1:${APP_PORT:-8080}:8080"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      <<: *check
+      test: ["CMD","wget","-qO","/dev/null","http://127.0.0.1:8080/readyz"]
+volumes:
+  pgdata:
+  redisdata:
+  rawdata:

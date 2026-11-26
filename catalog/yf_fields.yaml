@@ -1,0 +1,18 @@
+# Each list is in lookup order. The first finite response value wins for a period.
+# The property accessors use the spaced labels. get_*(pretty=False) uses raw keys.
+revenue: [Total Revenue, TotalRevenue]
+operating_income: [Operating Income, OperatingIncome, Total Operating Income As Reported, TotalOperatingIncomeAsReported]
+ebit: [EBIT]
+ebitda: [EBITDA]
+interest_expense: [Interest Expense, InterestExpense]
+net_income: [Net Income, NetIncome]
+eps_diluted: [Diluted EPS, DilutedEPS]
+total_assets: [Total Assets, TotalAssets]
+current_assets: [Current Assets, CurrentAssets, Total Current Assets, TotalCurrentAssets]
+current_liabilities: [Current Liabilities, CurrentLiabilities, Total Current Liabilities, TotalCurrentLiabilities]
+total_debt: [Total Debt, TotalDebt]
+cash: [Cash And Cash Equivalents, CashAndCashEquivalents]
+total_equity: [Stockholders Equity, StockholdersEquity, Total Stockholder Equity, TotalStockholderEquity]
+cfo: [Operating Cash Flow, OperatingCashFlow, Total Cash From Operating Activities, TotalCashFromOperatingActivities]
+capex: [Capital Expenditure, CapitalExpenditure, Capital Expenditure Reported, CapitalExpenditureReported]
+shares_out: [Ordinary Shares Number, OrdinarySharesNumber]

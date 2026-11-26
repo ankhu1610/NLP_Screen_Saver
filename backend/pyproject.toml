@@ -1,0 +1,48 @@
+[project]
+name = "nl-stock-screener"
+version = "0.1.0"
+description = "Natural-language screening workspace for Indian equities"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "alembic>=1.15,<2", "apscheduler>=3.11,<4", "argon2-cffi>=23,<26",
+    "fastapi>=0.115,<1", "gunicorn>=23,<27; sys_platform != 'win32'",
+    "httpx>=0.28,<1", "numpy>=2,<3", "openai>=2,<4", "openpyxl>=3.1.5,<4",
+    "pandas>=2.2,<4", "prometheus-client>=0.21,<1",
+    "psycopg[binary]>=3.2,<4", "pydantic-settings>=2.8,<3", "pyyaml>=6,<7",
+    "rapidfuzz>=3,<4", "redis>=6,<9", "sqlalchemy>=2.0,<3", "structlog>=25,<27",
+    "swagger-ui-bundle>=1.1,<2", "tzdata>=2025.1", "uvicorn>=0.34,<1",
+    "uvicorn-worker>=0.3,<1; sys_platform != 'win32'", "yfinance>=0.2.60,<2",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1", "hypothesis>=6.140,<6.150", "mypy>=1.15,<3", "pre-commit>=4.2,<6",
+    "pytest>=8.3,<10", "ruff>=0.11,<1", "types-pyyaml>=6,<7",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
+# The formatter wraps code. Prompts, regular expressions and display literals retain their text.
+ignore = ["E501"]
+allowed-confusables = ["−", "–", "’"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["screener/dsl", "screener/engine"]
+
+[[tool.mypy.overrides]]
+module = ["apscheduler.*", "swagger_ui_bundle"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"

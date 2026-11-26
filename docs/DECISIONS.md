@@ -1,0 +1,46 @@
+# Implementation decisions
+
+All entries were recorded for the 25–26 November 2026 implementation.
+
+| Context | Decision and consequence |
+| --- | --- |
+| Session and release | The user requested all nine phases in this chat. One local implementation history carries the work. A fully accepted release and hosted CI require the outstanding external gates in the progress report. |
+| Local development | The supplied environment runs Windows without a Docker engine. The explicit local mode runs one API process, a query-only SQLite connection and a bounded cache. Docker Compose retains separate PostgreSQL, Redis, worker and API services for deployment. |
+| Data integrity | Use a verified official universe file and a deterministic synthetic fixture. Completed live market publications, source labels, missing fields and failures are reported independently. A narrower live universe is protected against replacing an existing broader snapshot. |
+| ETL | Price, fundamental, universe and publish commands share the atomic publication pipeline and raw cache. Derive and quality are dry-run calculations. This favors consistent snapshots over independently staged intermediate tables. The staleness test counts weekdays and can differ from the NSE holiday calendar. |
+| Company size | Prefer the official half-year AMFI file by ISIN. For missing classifications, rank market caps inside the loaded universe, record an issue and show the size-bucket caveat. Fixture thresholds are scaled to a 40-company universe. |
+| Language parser | Use the plan’s configurable `gpt-6.2-sol` with low reasoning effort and strict Responses output. The key-free grammar is a separate parser. It was tuned against the published development corpus, so its scores do not estimate performance on an unseen sample. Live provider accuracy, latency, price and the effort comparison need a configured key. |
+| Educational evidence | Render from typed numeric evidence. Explanations and financial-period labels remain available offline. The optional second-model narrative is omitted. The API rejects an out-of-range direct DSL limit. |
+| Ownership and identity | Generate separate secrets for each demo workspace. Browser CSRF values are generated per session and checked server-side. The fixture has no published account credentials. Successful user-facing mutations are auditable. |
+| Data and user privacy | Keep third-party raw feeds, transient databases, secrets and tool binaries outside source control. Fixture screenshots and the recording contain only generated data and a disposable workspace. |
+| Verification | Replay unit tests never need paid or remote services. Explicit live ETL, live-model evaluation, the mail sink, browser automation and load checks have separate entry points. Dependency pins follow their lockfiles. Hypothesis is capped below 6.150 for compatibility with the host application-control policy. An equivalent pure-Python build of the locked mypy was used on this host. |
+| Presentation and release | The locally hosted, repository-backed React app is the primary deliverable. The narrated demo is 2m52s, inside the submission checklist’s six-minute ceiling. No public hosting account, repository remote, institute license or domain was supplied. |
+
+## Direct dependencies
+
+| Package or tool | Reason |
+| --- | --- |
+| FastAPI, Pydantic (via FastAPI), pydantic-settings | Typed HTTP boundaries, validation and environment-only configuration. |
+| SQLAlchemy, psycopg, Alembic | Parameterized queries, PostgreSQL access and reproducible schema/grant installation. |
+| argon2-cffi | Argon2id password hashing and verification. |
+| redis, APScheduler, tzdata | Shared cache and limits, scheduled jobs, and portable Asia/Kolkata timezone data. |
+| httpx, yfinance | Fetch official data and obtain historical market data and financial statements. |
+| pandas, NumPy, openpyxl | Align time series, derive indicators, and read official AMFI Excel classifications. |
+| PyYAML, RapidFuzz | Load typed catalogs and resolve company names and aliases. |
+| openai | Strict JSON-schema Responses API and provider usage metadata. |
+| structlog, prometheus-client | Structured logging and operating metrics. |
+| Uvicorn, Gunicorn, uvicorn-worker, swagger-ui-bundle | Serve the local app and Linux worker processes, and self-host interactive API documentation. |
+| pytest, httpx, Hypothesis | Unit and integration assertions, ASGI clients and property-based boundary checks. |
+| Ruff, mypy, types-PyYAML, pre-commit | Formatting, linting, strict typing and developer hooks. |
+| React, React DOM, React Router | Build, mount and navigate the single-page app. |
+| TanStack Query, TanStack Table | Manage remote-state requests and render configurable result tables. |
+| Recharts, lucide-react | Render evidence charts and accessible interface controls. |
+| Tailwind CSS, its Vite plugin, class-variance-authority, clsx, tailwind-merge | Style components and compose predictable variant classes. |
+| Fontsource Bricolage Grotesque and DM Sans | Provide self-hosted display and body fonts. |
+| Vite, its React plugin, TypeScript, Node and React type declarations | Production bundling, development tooling and strict frontend types. |
+| ESLint, @eslint/js, typescript-eslint, hooks/refresh plugins, globals, Prettier | Enforce code quality across browser, tests and build configuration. |
+| openapi-typescript | Generate frontend API types and detect contract drift. |
+| Playwright, Lighthouse | Exercise real-browser journeys and measure mobile accessibility. |
+| uv, pnpm, GNU Make | Install locked environments and provide portable project commands. |
+| Caddy, PostgreSQL, Redis, Mailpit | Serve TLS and static assets, isolate database roles, share cache and capture development email. |
+| k6, Gitleaks, Bandit, Semgrep, pip-audit, pnpm audit, ZAP baseline | Measure load and inspect source, dependencies, secrets and passive HTTP behavior. |

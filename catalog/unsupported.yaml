@@ -1,0 +1,19 @@
+# Case-insensitive aliases used for reporting unavailable data.
+- id: promoter_holding
+  phrases: ["promoter holding","promoter holdings","promoter ownership","promoter stake","promoters' stake","promoter shareholding"]
+  message: "The current dataset has no promoter ownership filings."
+- id: pledged_shares
+  phrases: ["pledged shares","pledged stock","promoter pledge","promoter pledging","shares pledged","share pledging"]
+  message: "The current dataset has no share-pledge disclosures."
+- id: institutional_holdings
+  phrases: ["FII holdings","FII holding","DII holdings","DII holding","FII/DII holdings","foreign institutional ownership","domestic institutional ownership","institutional stake","FII stake","DII stake"]
+  message: "The dataset has no institutional ownership breakdown."
+- id: analyst_ratings
+  phrases: ["analyst rating","analyst ratings","broker rating","broker ratings","consensus rating","analyst upgrades","analyst target"]
+  message: "Analyst ratings and estimates are unavailable in the current dataset."
+- id: news_sentiment
+  phrases: ["news sentiment","positive news","negative news","media sentiment","headline sentiment","bullish headlines"]
+  message: "The screener has no news or headline sentiment feed."
+- id: intraday_moves
+  phrases: ["intraday","intra-day","intraday moves","live ticks","last hour","last 15 minutes","real-time price","real time price","opening range"]
+  message: "Price filters use daily closing data. Intraday movement is unavailable."

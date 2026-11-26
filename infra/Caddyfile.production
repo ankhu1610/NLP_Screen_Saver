@@ -1,0 +1,17 @@
+{
+  admin off
+  http_port 8080
+  https_port 8443
+}
+{$PUBLIC_HOST} {
+  import routes.caddy
+}
+:8090 {
+  bind 127.0.0.1
+  handle /readyz {
+    reverse_proxy api:8000
+  }
+  handle {
+    respond 404
+  }
+}

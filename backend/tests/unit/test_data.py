@@ -1,0 +1,94 @@
+from pathlib import Path
+
+import pytest
+from sqlalchemy import select
+
+from screener.catalog import CATALOG
+from screener.data.etl.derive import annual_change, streak, trailing
+from screener.data.etl.indicators import technical
+from screener.data.etl.snapshot import build, publish
+from screener.data.providers.fixture import fixture
+from screener.db import models as m
+from screener.db.session import Database
+from tests.fixtures.build import snapshot_hash
+from tests.unit.reference_indicators import reference
+
+
+def test_sorted_snapshot_matches_reviewed_fingerprint() -> None:
+    assert (
+        snapshot_hash()
+        == (Path(__file__).parents[1] / "fixtures/snapshot.sha256").read_text().strip()
+    )
+
+
+def test_amfi_classification_takes_precedence_and_missing_coverage_is_flagged() -> None:
+    stocks, benchmark = fixture()
+    for stock in stocks[:2]:
+        stock.source = "Yahoo / NSE"
+    stocks[0].amfi_bucket = "small"
+    rows, issues = build(stocks[:2], benchmark, benchmark.index[-1].date())
+    assert [r["market_cap_bucket"] for r in rows] == ["small", "large"]
+    assert [
+        (q["symbol"], q["issue_code"]) for q in issues if q["metric_id"] == "market_cap_bucket"
+    ] == [(stocks[1].symbol, "approximate_cap_bucket")]
+
+
+def test_fixture_has_required_edges_and_count() -> None:
+    stocks, b = fixture()
+    rows, _ = build(stocks, b, b.index[-1].date())
+    assert len(rows) == 40 and len(CATALOG.metrics) == 53 and len(CATALOG.concepts) == 24
+    assert rows[6]["debt_to_equity"] == 0.52
+    assert rows[7]["revenue_growth_streak"] == 2
+    assert rows[8]["net_income_positive_years"] == 2
+    assert rows[13]["debt_to_equity"] is None
+    assert rows[16]["pe_ttm"] is None and rows[17]["pe_ttm"] == 400
+    assert rows[19]["days_since_golden_cross"] == 3
+    assert rows[20]["rsi_14"] < 30 and rows[21]["pct_below_52w_high"] == 0
+    assert rows[-1]["is_stale"]
+    assert (
+        len([r for r in rows if r["sector"] == "Financial Services" and r["debt_to_equity"] > 5])
+        == 4
+    )
+    assert stocks[18].bars.close.pct_change().min() > -0.4
+    assert trailing(stocks[15])[1] == "annual"
+
+
+def test_indicators_agree_with_independent_loops_for_all_stocks() -> None:
+    stocks, b = fixture()
+    for s in stocks:
+        actual = technical(s.bars, b)
+        expected = reference(s.bars.close.tolist(), s.bars.high.tolist(), s.bars.low.tolist())
+        for key, value in expected.items():
+            assert actual[key] == pytest.approx(value, abs=1e-9, rel=0, nan_ok=True)
+
+
+def test_short_history_and_year_gaps_do_not_manufacture_metrics() -> None:
+    stocks, b = fixture()
+    values = technical(stocks[0].bars.tail(1), b)
+    assert values["pct_below_52w_high"] is None and values["beta_1y"] is None
+    assert annual_change(10, -2) is None
+    assert (
+        streak(
+            [{"fiscal_year": 2026, "revenue": 3}, {"fiscal_year": 2024, "revenue": 1}],
+            "revenue",
+        )
+        == 0
+    )
+
+
+def test_republish_is_atomic_and_coverage_loss_retains_old_snapshot(
+    db: Database,
+) -> None:
+    stocks, b = fixture(2)
+    for s in stocks:
+        s.annual = []
+        s.quarters = []
+    assert publish(db, stocks, b, "fixture")["status"] == "blocked"
+    with db.ro.connect() as conn:
+        assert (
+            conn.scalar(select(m.snapshot.c.debt_to_equity).where(m.snapshot.c.symbol == "FX07"))
+            == 0.52
+        )
+    stocks, b = fixture(2)
+    assert publish(db, stocks, b, "fixture")["status"] == "published"
+    assert publish(db, stocks, b, "fixture")["status"] == "no_new_data"

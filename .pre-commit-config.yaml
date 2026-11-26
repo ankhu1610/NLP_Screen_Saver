@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - {id: ruff, name: Backend lint, entry: uv run --frozen --project backend ruff check backend, language: system, pass_filenames: false}
+      - {id: mypy, name: Engine types, entry: python tools/hook.py types, language: system, pass_filenames: false}
+      - {id: eslint, name: Frontend lint, entry: pnpm --dir frontend run lint, language: system, pass_filenames: false}
+      - {id: prettier, name: Frontend format, entry: pnpm --dir frontend run format:check, language: system, pass_filenames: false}
+      - {id: gitleaks, name: Scan staged secrets, entry: gitleaks git --pre-commit --staged --redact, language: system, pass_filenames: false}

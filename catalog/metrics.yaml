@@ -1,0 +1,586 @@
+version: '1.0'
+metrics:
+  - id: revenue_ttm
+    label: "Revenue (TTM)"
+    group: growth
+    unit: inr
+    period: ttm
+    formula: "Sum of revenue over four consecutive quarters"
+    source: "Reported financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["sales", "turnover", "revenue", "trailing revenue", "trailing sales"]
+  - id: revenue_fy
+    label: "Annual revenue"
+    group: growth
+    unit: inr
+    period: latest_fy
+    formula: "Revenue in the latest fiscal year"
+    source: "Reported financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["annual sales","fiscal year revenue"]
+  - id: revenue_growth_yoy
+    label: "Revenue growth YoY"
+    group: growth
+    unit: pct
+    period: latest_fy
+    formula: "Annual revenue change versus the preceding positive year"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["sales growth","revenue growth"]
+  - id: revenue_cagr_3y
+    label: "Revenue CAGR (3Y)"
+    group: growth
+    unit: pct
+    period: 3fy
+    formula: "Annualized change in positive revenue over three fiscal years"
+    source: "Reported financial statements"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: true
+    synonyms: ["three year revenue cagr", "sales cagr", "revenue cagr", "3 year sales cagr", "3 year revenue cagr"]
+  - id: revenue_growth_streak
+    label: "Revenue growth streak"
+    group: growth
+    unit: years
+    period: latest_fy
+    formula: "Consecutive fiscal years with rising revenue"
+    source: "Reported financial statements"
+    valid_range: [0, 100]
+    decimals: 0
+    higher_is_better: true
+    synonyms: ["years of revenue growth", "sales growth streak"]
+  - id: net_income_growth_yoy
+    label: "Profit growth YoY"
+    group: growth
+    unit: pct
+    period: latest_fy
+    formula: "Annual change in net income from a positive prior year"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["earnings growth","profit growth"]
+  - id: net_income_growth_streak
+    label: "Profit growth streak"
+    group: growth
+    unit: years
+    period: latest_fy
+    formula: "Consecutive annual net income increases"
+    source: "Reported financial statements"
+    valid_range: [0, 100]
+    decimals: 0
+    higher_is_better: null
+    synonyms: ["years of profit growth"]
+  - id: eps_growth_yoy
+    label: "EPS growth YoY"
+    group: growth
+    unit: pct
+    period: latest_fy
+    formula: "Annual diluted EPS change from a positive prior year"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["eps growth"]
+  - id: net_income_ttm
+    label: "Net income (TTM)"
+    group: profitability
+    unit: inr
+    period: ttm
+    formula: "Sum of trailing net income"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: true
+    synonyms: ["net profit", "net income", "earnings", "trailing net profit"]
+  - id: net_income_positive_years
+    label: "Profitable years"
+    group: profitability
+    unit: count
+    period: 3fy
+    formula: "Fiscal years with positive net income among the last three"
+    source: "Reported financial statements"
+    valid_range: [0, 3]
+    decimals: 0
+    higher_is_better: null
+    synonyms: ["positive profit years","profitable years"]
+  - id: eps_ttm
+    label: "Diluted EPS (TTM)"
+    group: profitability
+    unit: inr_per_share
+    period: ttm
+    formula: "Sum of trailing diluted earnings per share"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["earnings per share","eps"]
+  - id: operating_margin
+    label: "Operating margin"
+    group: profitability
+    unit: pct
+    period: ttm
+    formula: "100 × operating income / revenue"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["operating profit margin"]
+  - id: net_margin
+    label: "Net margin"
+    group: profitability
+    unit: pct
+    period: ttm
+    formula: "100 × net income / revenue"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["net profit margin","profit margin"]
+  - id: ebitda_margin
+    label: "EBITDA margin"
+    group: profitability
+    unit: pct
+    period: latest_fy
+    formula: "100 × EBITDA / annual revenue"
+    source: "Reported financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["ebitda margin"]
+  - id: roe
+    label: "Return on equity"
+    group: returns
+    unit: pct
+    period: latest_fy
+    formula: "100 × annual net income / mean of the last two year-end equity values"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: true
+    synonyms: ["roe", "return on equity"]
+  - id: roa
+    label: "Return on assets"
+    group: returns
+    unit: pct
+    period: latest_fy
+    formula: "100 × annual net income / mean of the last two year-end asset values"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: true
+    synonyms: ["roa","return on assets"]
+  - id: roce
+    label: "Return on capital employed"
+    group: returns
+    unit: pct
+    period: latest_fy
+    formula: "100 × EBIT / (total assets − current liabilities)"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: true
+    synonyms: ["roce","return on capital employed"]
+  - id: debt_to_equity
+    label: "Debt / equity"
+    group: balance_sheet
+    unit: ratio
+    period: latest_fy
+    formula: "Total debt / positive total equity"
+    source: "Annual financial statements"
+    valid_range: [0, 50]
+    decimals: 2
+    higher_is_better: false
+    synonyms: ["d/e","debt equity ratio","debt to equity","debt-to-equity","leverage","gearing"]
+    caveats: [{sector: "Financial Services", note: "Leverage has a different meaning for lenders."}]
+  - id: net_debt_to_ebitda
+    label: "Net debt / EBITDA"
+    group: balance_sheet
+    unit: ratio
+    period: latest_fy
+    formula: "(Debt − cash) / positive EBITDA"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["net debt to ebitda"]
+  - id: interest_coverage
+    label: "Interest coverage"
+    group: balance_sheet
+    unit: ratio
+    period: latest_fy
+    formula: "EBIT / positive interest expense"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["interest cover"]
+  - id: current_ratio
+    label: "Current ratio"
+    group: balance_sheet
+    unit: ratio
+    period: latest_fy
+    formula: "Current assets / positive current liabilities"
+    source: "Annual financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["current ratio"]
+  - id: net_cash
+    label: "Net cash"
+    group: balance_sheet
+    unit: inr
+    period: latest_fy
+    formula: "Cash minus total debt"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["net cash"]
+  - id: fcf_fy
+    label: "Free cash flow"
+    group: balance_sheet
+    unit: inr
+    period: latest_fy
+    formula: "Annual operating cash flow minus capital expenditure"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["fcf","free cash flow"]
+  - id: fcf_margin
+    label: "Free cash flow margin"
+    group: balance_sheet
+    unit: pct
+    period: latest_fy
+    formula: "100 × annual free cash flow / revenue"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: true
+    synonyms: ["fcf margin"]
+  - id: cfo_to_net_income
+    label: "Cash conversion"
+    group: balance_sheet
+    unit: ratio
+    period: 3fy
+    formula: "Three-year sum of cash from operations / positive three-year net income"
+    source: "Annual financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["cash conversion", "cfo to net income", "operating cash flow relative to net income"]
+  - id: dividend_yield
+    label: "Dividend yield"
+    group: dividends
+    unit: pct
+    period: ttm
+    formula: "100 × trailing cash dividends per share / close"
+    source: "Dividend history and prices"
+    valid_range: [0, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["yield","dividend yield"]
+  - id: payout_ratio
+    label: "Dividend payout ratio"
+    group: dividends
+    unit: pct
+    period: ttm
+    formula: "100 × trailing dividends per share / positive trailing EPS"
+    source: "Dividend history and prices"
+    valid_range: [0, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["payout ratio", "payout", "payout ratios", "dividend payout ratio"]
+  - id: market_cap
+    label: "Market cap"
+    group: valuation
+    unit: inr
+    period: latest_close
+    formula: "Adjusted close × shares outstanding"
+    source: "Prices and financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["market capitalization", "market capitalisation", "mcap", "market cap", "market cap floor", "cap floor"]
+  - id: pe_ttm
+    label: "P/E (TTM)"
+    group: valuation
+    unit: ratio
+    period: ttm
+    formula: "Adjusted close / positive trailing diluted EPS"
+    source: "Prices and financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: false
+    synonyms: ["p/e","pe","price to earnings","pe ratio"]
+  - id: pb
+    label: "Price / book"
+    group: valuation
+    unit: ratio
+    period: latest_close
+    formula: "Market cap / positive total equity"
+    source: "Prices and financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: false
+    synonyms: ["p/b", "pb", "price to book", "book multiple"]
+  - id: ps_ttm
+    label: "Price / sales"
+    group: valuation
+    unit: ratio
+    period: ttm
+    formula: "Market cap / positive trailing revenue"
+    source: "Prices and financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["p/s", "ps", "price to sales"]
+  - id: ev_ebitda
+    label: "EV / EBITDA"
+    group: valuation
+    unit: ratio
+    period: latest_fy
+    formula: "(Market cap + debt − cash) / positive EBITDA"
+    source: "Prices and financial statements"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: false
+    synonyms: ["ev to ebitda","ev/ebitda"]
+  - id: earnings_yield
+    label: "Earnings yield"
+    group: valuation
+    unit: pct
+    period: ttm
+    formula: "100 × trailing EPS / close"
+    source: "Prices and financial statements"
+    valid_range: [null, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["earnings yield"]
+  - id: pe_rel_sector
+    label: "Sector-relative P/E"
+    group: valuation
+    unit: ratio
+    period: ttm
+    formula: "P/E / median sector P/E across at least five non-null peers"
+    source: "Prices and financial statements"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: false
+    synonyms: ["relative pe","sector relative pe"]
+  - id: close
+    label: "Adjusted close"
+    group: technical
+    unit: inr
+    period: latest_close
+    formula: "Latest adjusted closing price"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["share price", "price", "close", "closing price", "last close", "closes"]
+  - id: return_1m
+    label: "1-month return"
+    group: technical
+    unit: pct
+    period: 21d
+    formula: "Price change over 21 trading sessions"
+    source: "Adjusted daily prices"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["one month return", "1m return", "1 month return"]
+  - id: return_3m
+    label: "3-month return"
+    group: technical
+    unit: pct
+    period: 63d
+    formula: "Price change over 63 trading sessions"
+    source: "Adjusted daily prices"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["three month return", "3m return", "3 month return"]
+  - id: return_6m
+    label: "6-month return"
+    group: technical
+    unit: pct
+    period: 126d
+    formula: "Price change over 126 trading sessions"
+    source: "Adjusted daily prices"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["six month return", "6m return", "6 month return"]
+  - id: return_1y
+    label: "1-year return"
+    group: technical
+    unit: pct
+    period: 252d
+    formula: "Price change over 252 trading sessions"
+    source: "Adjusted daily prices"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["annual return", "one year return", "price return", "1y return", "1 year return"]
+  - id: sma_50
+    label: "50-day moving average"
+    group: technical
+    unit: inr
+    period: 50d
+    formula: "Simple mean of the latest 50 adjusted closes"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["sma50","sma 50","50-day average"]
+  - id: sma_200
+    label: "200-day moving average"
+    group: technical
+    unit: inr
+    period: 200d
+    formula: "Simple mean of the latest 200 adjusted closes"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["sma200","sma 200","200-day average"]
+  - id: price_vs_sma200
+    label: "Distance from SMA200"
+    group: technical
+    unit: pct
+    period: latest_close
+    formula: "100 × (close / 200-day moving average − 1)"
+    source: "Adjusted daily prices"
+    valid_range: [-100, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["distance from sma200"]
+  - id: rsi_14
+    label: "RSI (14)"
+    group: technical
+    unit: index
+    period: 14d
+    formula: "Wilder relative strength index of adjusted closes"
+    source: "Adjusted daily prices"
+    valid_range: [0, 100]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["rsi","relative strength index","rsi 14"]
+  - id: macd_hist
+    label: "MACD histogram"
+    group: technical
+    unit: inr
+    period: latest_close
+    formula: "EMA12 − EMA26 minus its 9-session signal EMA"
+    source: "Adjusted daily prices"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["macd histogram","macd"]
+  - id: atr_14_pct
+    label: "ATR (14) / price"
+    group: technical
+    unit: pct
+    period: 14d
+    formula: "100 × Wilder 14-session average true range / close"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["atr", "average true range", "atr as a percentage of price"]
+  - id: volatility_1y
+    label: "Annual volatility"
+    group: technical
+    unit: pct
+    period: 252d
+    formula: "Sample deviation of daily log returns × √252 × 100"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 1
+    higher_is_better: false
+    synonyms: ["volatility","annual volatility"]
+  - id: beta_1y
+    label: "Beta (1Y)"
+    group: technical
+    unit: ratio
+    period: 252d
+    formula: "Covariance with NIFTY 50 / index variance across at least 200 aligned sessions"
+    source: "Adjusted daily prices"
+    valid_range: [null, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["beta"]
+  - id: pct_below_52w_high
+    label: "Distance below 52-week high"
+    group: technical
+    unit: pct
+    period: 252d
+    formula: "100 × (1 − close / 252-session high)"
+    source: "Adjusted daily prices"
+    valid_range: [0, 100]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["percent below 52 week high"]
+  - id: pct_above_52w_low
+    label: "Distance above 52-week low"
+    group: technical
+    unit: pct
+    period: 252d
+    formula: "100 × (close / 252-session low − 1)"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 1
+    higher_is_better: null
+    synonyms: ["percent above 52 week low"]
+  - id: days_since_52w_high
+    label: "Sessions since 52-week high"
+    group: technical
+    unit: sessions
+    period: 252d
+    formula: "Sessions since the most recent 252-session high"
+    source: "Adjusted daily prices"
+    valid_range: [0, 252]
+    decimals: 0
+    higher_is_better: null
+    synonyms: ["days since 52 week high"]
+  - id: days_since_golden_cross
+    label: "Sessions since golden cross"
+    group: technical
+    unit: sessions
+    period: 252d
+    formula: "Sessions since SMA50 crossed above SMA200 within the last 252 sessions"
+    source: "Adjusted daily prices"
+    valid_range: [0, 252]
+    decimals: 0
+    higher_is_better: null
+    synonyms: ["days since golden cross"]
+  - id: volume_ratio_20d
+    label: "Relative volume"
+    group: technical
+    unit: ratio
+    period: 20d
+    formula: "Latest volume / 20-session mean volume"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["relative volume", "volume ratio", "relative trading volume"]
+  - id: avg_traded_value_20d
+    label: "Average traded value"
+    group: technical
+    unit: inr
+    period: 20d
+    formula: "20-session mean of adjusted close × volume"
+    source: "Adjusted daily prices"
+    valid_range: [0, null]
+    decimals: 2
+    higher_is_better: null
+    synonyms: ["average traded value", "traded value", "20 day average traded value", "average 20 day traded value"]

@@ -1,0 +1,56 @@
+name: Verify screener
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 21 * * *"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.13.10'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm install -g pnpm@11.25.0
+      - run: make bootstrap check
+      - run: python tools/project.py configure && docker compose config --quiet && make up seed demo
+      - run: docker compose exec -T worker python /app/tools/role_gate.py
+      - run: curl --fail http://localhost:8080/readyz
+      - run: docker compose exec -T -e MAILPIT_API=http://mailpit:8025 -e MAILPIT_SMTP_HOST=mailpit worker python /app/tools/mailpit_gate.py
+        env: {MAILPIT_API: 'http://mailpit:8025'}
+      - run: cd frontend && pnpm exec playwright install --with-deps chromium
+      - run: make e2e
+        env: {E2E_COMPOSE: "1"}
+      - run: python tools/accessibility.py
+      - run: make eval-offline
+      - run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:v8.24.3 git --redact /repo
+      - run: uvx bandit -r backend/screener -lll && uvx semgrep scan --config p/python --config p/owasp-top-ten --severity ERROR --error backend/screener
+      - run: cd backend && uv export --frozen --no-dev --no-hashes --format requirements-txt > "$RUNNER_TEMP/deps.txt" && uvx pip-audit -r "$RUNNER_TEMP/deps.txt"
+      - run: cd frontend && pnpm audit --audit-level high
+      - run: |
+          mkdir -p "$RUNNER_TEMP/zap" && chmod 777 "$RUNNER_TEMP/zap"
+          docker run --rm --network host -v "$RUNNER_TEMP/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8080 -m 1 -J report.json -I
+          python tools/zap_gate.py "$RUNNER_TEMP/zap/report.json"
+      - uses: grafana/setup-k6-action@v1
+      - run: k6 run infra/load.js
+      - if: always()
+        run: docker compose down
+  live-evaluation:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - working-directory: backend
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then uv run --frozen --python 3.13 -m tests.eval.run_eval --mode live --enforce; else echo "Provider key unavailable"; exit 1; fi

@@ -1,0 +1,24 @@
+  encode zstd gzip
+  request_body {
+    max_size 64KB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy strict-origin-when-cross-origin
+    Strict-Transport-Security "max-age=31536000"
+    Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'"
+    -Server
+  }
+  @private path /internal /internal/*
+  respond @private 404
+  @service path /api/* /healthz /readyz
+  handle @service {
+    reverse_proxy api:8000 {
+      flush_interval -1
+    }
+  }
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }

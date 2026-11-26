@@ -1,0 +1,42 @@
+# Input phrases map to the NSE "Industry" label used as the screen's sector.
+auto: Automobile and Auto Components
+automobile: Automobile and Auto Components
+automobiles: Automobile and Auto Components
+auto components: Automobile and Auto Components
+capital goods: Capital Goods
+chemicals: Chemicals
+construction: Construction
+construction materials: Construction Materials
+cement: Construction Materials
+consumer durables: Consumer Durables
+consumer services: Consumer Services
+diversified: Diversified
+fmcg: Fast Moving Consumer Goods
+fast moving consumer goods: Fast Moving Consumer Goods
+bank: Financial Services
+banks: Financial Services
+banking: Financial Services
+financial services: Financial Services
+finance: Financial Services
+nbfc: Financial Services
+pharma: Healthcare
+pharmaceuticals: Healthcare
+health care: Healthcare
+healthcare: Healthcare
+it: Information Technology
+information technology: Information Technology
+software: Information Technology
+technology: Information Technology
+media: Media Entertainment & Publication
+media entertainment: Media Entertainment & Publication
+metals: Metals & Mining
+mining: Metals & Mining
+oil and gas: Oil Gas & Consumable Fuels
+oil & gas: Oil Gas & Consumable Fuels
+power: Power
+real estate: Realty
+realty: Realty
+services: Services
+telecom: Telecommunication
+telecommunication: Telecommunication
+textiles: Textiles

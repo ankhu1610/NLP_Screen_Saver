@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.woff2 binary
+*.cmd text eol=crlf
+
+catalog/universe_nifty500.csv -text
+*.mp4 binary
