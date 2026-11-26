@@ -2,6 +2,32 @@ import { test, expect, type Page } from "@playwright/test";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 const example = "Profitable, low-debt companies";
+
+test("a visitor can start a demo and execute the example screen in the API docs", async ({
+  page,
+}) => {
+  await page.goto("/api/docs");
+  for (const path of ["/api/v1/auth/demo", "/api/v1/screens/run"]) {
+    const operation = page
+      .locator(".opblock")
+      .filter({ has: page.locator('[data-path="' + path + '"]') });
+    await operation.locator(".opblock-summary-control").click();
+    await operation.getByRole("button", { name: "Try it out" }).click();
+    const response = page.waitForResponse(
+      (r) =>
+        new URL(r.url()).pathname === path && r.request().method() === "POST",
+    );
+    await operation
+      .getByRole("button", { name: "Execute", exact: true })
+      .click();
+    const received = await response;
+    expect(received.status()).toBe(path.endsWith("/demo") ? 201 : 200);
+    if (path.endsWith("/run")) {
+      expect((await received.json()).rows).toHaveLength(5);
+    }
+  }
+});
+
 async function open(page: Page) {
   await page.goto("/screener");
   await expect(

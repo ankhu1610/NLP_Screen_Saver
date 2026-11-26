@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     operator_email: str | None = None
     session_secure: bool = False
     demo_access: bool = True
+    expose_internal_metrics: bool = True
     smtp_host: str | None = None
     smtp_port: int = 1025
     smtp_user: str | None = None

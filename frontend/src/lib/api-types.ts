@@ -1286,7 +1286,15 @@ export interface components {
             /** Status */
             status: string;
         };
-        /** RunInput */
+        /**
+         * RunInput
+         * @example {
+         *       "page_size": 5,
+         *       "screen": {
+         *         "limit": 5
+         *       }
+         *     }
+         */
         RunInput: {
             /**
              * Page

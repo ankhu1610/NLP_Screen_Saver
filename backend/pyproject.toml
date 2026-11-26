@@ -10,7 +10,7 @@ dependencies = [
     "pandas>=2.2,<4", "prometheus-client>=0.21,<1",
     "psycopg[binary]>=3.2,<4", "pydantic-settings>=2.8,<3", "pyyaml>=6,<7",
     "rapidfuzz>=3,<4", "redis>=6,<9", "sqlalchemy>=2.0,<3", "structlog>=25,<27",
-    "swagger-ui-bundle>=1.1,<2", "tzdata>=2025.1", "uvicorn>=0.34,<1",
+    "swagger-ui-py==25.7.1", "tzdata>=2025.1", "uvicorn>=0.34,<1",
     "uvicorn-worker>=0.3,<1; sys_platform != 'win32'", "yfinance>=0.2.60,<2",
 ]
 
@@ -39,7 +39,7 @@ strict = true
 files = ["screener/dsl", "screener/engine"]
 
 [[tool.mypy.overrides]]
-module = ["apscheduler.*", "swagger_ui_bundle"]
+module = ["apscheduler.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

@@ -1,7 +1,7 @@
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
-from pydantic import Field
+from pydantic import ConfigDict, Field
 from sqlalchemy import select
 
 from screener.api.v1.accounts import address
@@ -20,6 +20,9 @@ router = APIRouter()
 
 
 class RunInput(Strict):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"screen": {"limit": 5}, "page_size": 5}]}
+    )
     screen: Screen
     page: int = Field(default=1, ge=1, le=10000)
     page_size: int = Field(default=20, ge=1, le=200)

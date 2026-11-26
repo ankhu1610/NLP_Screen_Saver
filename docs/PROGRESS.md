@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## Public demo preparation · 26 November 2026
+
+The [Render configuration](../render.yaml) passed local validation against the provider’s Blueprint schema. The shared project check passed with 40 backend tests, and all ten Chromium journeys passed. One journey opened Swagger, started a fresh demo session and executed the example screen to retrieve five rows. The local screener was restarted with the updated documentation assets. Public provisioning requires the project owner to connect a Git repository and deploy the Blueprint in their Render workspace. [Publishing steps](../README.md#give-testers-a-public-url)
+
 ## 26 November 2026
 
 The repository started with the supplied build-plan PDF. The implementation now includes the market pipeline, validated screen compiler, evidence, language parser, personal workspaces, alerts, React app, deployment configuration and demonstration. All nine phases were implemented in this chat at the user's request. External acceptance items are listed separately for each phase.

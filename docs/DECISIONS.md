@@ -29,7 +29,7 @@ All entries were recorded for the 25–26 November 2026 implementation.
 | PyYAML, RapidFuzz | Load typed catalogs and resolve company names and aliases. |
 | openai | Strict JSON-schema Responses API and provider usage metadata. |
 | structlog, prometheus-client | Structured logging and operating metrics. |
-| Uvicorn, Gunicorn, uvicorn-worker, swagger-ui-bundle | Serve the local app and Linux worker processes, and self-host interactive API documentation. |
+| Uvicorn, Gunicorn, uvicorn-worker, swagger-ui-py | Serve the app and Linux worker processes, and provide self-hosted Swagger UI 5 assets compatible with OpenAPI 3.1. |
 | pytest, httpx, Hypothesis | Unit and integration assertions, ASGI clients and property-based boundary checks. |
 | Ruff, mypy, types-PyYAML, pre-commit | Formatting, linting, strict typing and developer hooks. |
 | React, React DOM, React Router | Build, mount and navigate the single-page app. |
@@ -44,3 +44,7 @@ All entries were recorded for the 25–26 November 2026 implementation.
 | uv, pnpm, GNU Make | Install locked environments and provide portable project commands. |
 | Caddy, PostgreSQL, Redis, Mailpit | Serve TLS and static assets, isolate database roles, share cache and capture development email. |
 | k6, Gitleaks, Bandit, Semgrep, pip-audit, pnpm audit, ZAP baseline | Measure load and inspect source, dependencies, secrets and passive HTTP behavior. |
+
+## Public testing deployment · 26 November 2026
+
+One free Render web service builds the existing React and FastAPI applications, seeds the synthetic fixture and uses disposable SQLite storage. This gives visitors a shared HTTPS address with independent sessions. Its private Prometheus endpoint is disabled. Swagger sends a browser session's current CSRF token on same-origin write requests, so each visitor can test screening directly from the docs.

@@ -4,6 +4,7 @@ import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 from datetime import date
+from pathlib import Path
 from typing import Any
 
 import structlog
@@ -13,7 +14,6 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from prometheus_client import CONTENT_TYPE_LATEST, Histogram
 from sqlalchemy import func, select
-from swagger_ui_bundle import swagger_ui_path
 
 from screener.api.v1 import accounts, library, market
 from screener.api.v1.types import Health
@@ -64,6 +64,12 @@ def create_app(settings: Settings | None = None, client: LLMClient | None = None
 
     app = FastAPI(
         title="NL Stock Screener",
+        description=(
+            "Try GET /api/v1/metrics without signing in. On the fixture demo, execute "
+            "POST /api/v1/auth/demo once to start your own browser session. Then execute "
+            'POST /api/v1/screens/run with `{"screen":{"limit":5},"page_size":5}`. '
+            "On a live-data deployment, sign in to the screener first."
+        ),
         version="1.0.0",
         docs_url=None,
         redoc_url=None,
@@ -215,11 +221,13 @@ def create_app(settings: Settings | None = None, client: LLMClient | None = None
 
     @app.get("/internal/metrics", include_in_schema=False)
     def prometheus() -> Response:
+        if not cfg.expose_internal_metrics:
+            raise HTTPException(404, "Route not found.")
         return Response(content=scrape(), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
     app.mount(
         "/api/docs-assets",
-        StaticFiles(directory=swagger_ui_path),
+        StaticFiles(packages=[("swagger_ui", "static")]),
         name="swagger_assets",
     )
 
@@ -233,10 +241,9 @@ def create_app(settings: Settings | None = None, client: LLMClient | None = None
         )
 
     @app.get("/api/docs-init.js", include_in_schema=False)
-    def docs_js() -> Response:
-        return Response(
-            "SwaggerUIBundle({url:'/api/v1/openapi.json',dom_id:'#swagger-ui',validatorUrl:null});",
-            media_type="text/javascript",
+    def docs_js() -> FileResponse:
+        return FileResponse(
+            Path(__file__).parent / "api/swagger-init.js", media_type="text/javascript"
         )
 
     if (ROOT / "frontend/dist/index.html").exists():

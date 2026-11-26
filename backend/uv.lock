@@ -1003,7 +1003,7 @@ dependencies = [
     { name = "redis" },
     { name = "sqlalchemy" },
     { name = "structlog" },
-    { name = "swagger-ui-bundle" },
+    { name = "swagger-ui-py" },
     { name = "tzdata" },
     { name = "uvicorn" },
     { name = "uvicorn-worker", marker = "sys_platform != 'win32'" },
@@ -1041,7 +1041,7 @@ requires-dist = [
     { name = "redis", specifier = ">=6,<9" },
     { name = "sqlalchemy", specifier = ">=2.0,<3" },
     { name = "structlog", specifier = ">=25,<27" },
-    { name = "swagger-ui-bundle", specifier = ">=1.1,<2" },
+    { name = "swagger-ui-py", specifier = "==25.7.1" },
     { name = "tzdata", specifier = ">=2025.1" },
     { name = "uvicorn", specifier = ">=0.34,<1" },
     { name = "uvicorn-worker", marker = "sys_platform != 'win32'", specifier = ">=0.3,<1" },
@@ -1799,15 +1799,16 @@ wheels = [
 ]
 
 [[package]]
-name = "swagger-ui-bundle"
-version = "1.1.0"
+name = "swagger-ui-py"
+version = "25.7.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/01/e6/d8ae21087a42627c2a04a738c947825b78c26b18595704b94bd3227197a2/swagger_ui_bundle-1.1.0.tar.gz", hash = "sha256:20673c3431c8733d5d1615ecf79d9acf30cff75202acaf21a7d9c7f489714529", size = 2599741, upload-time = "2023-11-01T19:58:17.397Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/66/8fb11445940bde7ca328d6aa23dd36b6056197d862f4bd6bb51c820c50e5/swagger_ui_bundle-1.1.0-py3-none-any.whl", hash = "sha256:f7526f7bb99923e10594c54247265839bec97e96b0438561ac86faf40d40dd57", size = 2626591, upload-time = "2023-11-01T19:58:15.366Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/f6/6d70d9d2d928033b6c84eedfb00269b22af990f3ae2f4b175574b3121e8f/swagger_ui_py-25.7.1-py3-none-any.whl", hash = "sha256:3a6b14952d5714bdfce66d7de405e80cbe9e311d7aed4ef6c190e006d1dbb545", size = 6980075, upload-time = "2025-07-01T09:40:57.751Z" },
 ]
 
 [[package]]

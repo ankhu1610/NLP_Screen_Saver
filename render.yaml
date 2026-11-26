@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: nl-stock-screener-demo
+    runtime: python
+    plan: free
+    buildCommand: >-
+      python -m pip install uv==0.13.10 &&
+      uv sync --project backend --frozen --no-dev &&
+      cd frontend &&
+      npx --yes pnpm@11.25.0 install --frozen-lockfile --prod=false &&
+      npx --yes pnpm@11.25.0 run build
+    startCommand: >-
+      cd backend &&
+      .venv/bin/python -m screener.data.etl.cli run publish --source fixture &&
+      exec .venv/bin/python -m uvicorn screener.main:create_app --factory --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /readyz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.6"
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: UV_PROJECT_ENVIRONMENT
+        value: .venv
+      - key: RUNTIME_MODE
+        value: local
+      - key: DATA_SOURCE
+        value: fixture
+      - key: LOCAL_DB
+        value: /tmp/nl-screener-demo.sqlite3
+      - key: DEMO_ACCESS
+        value: "true"
+      - key: SESSION_SECURE
+        value: "true"
+      - key: EXPOSE_INTERNAL_METRICS
+        value: "false"

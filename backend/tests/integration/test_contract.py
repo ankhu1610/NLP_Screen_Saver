@@ -1,5 +1,9 @@
 import json
 
+from fastapi.testclient import TestClient
+
+from screener.main import create_app
+
 BASE = "/api/v1"
 
 
@@ -32,6 +36,14 @@ def test_public_contract_and_authentication(client) -> None:
         assert client.get(BASE + path).status_code == 401
     assert client.get("/api/docs").status_code == 200
     assert client.get("/api/docs-assets/swagger-ui.css").status_code == 200
+
+
+def test_public_demo_keeps_operating_metrics_private_and_the_catalog_public(db) -> None:
+    config = db.cfg.model_copy(update={"expose_internal_metrics": False})
+    with TestClient(create_app(config)) as client:
+        assert client.get("/internal/metrics").status_code == 404
+        assert client.get(BASE + "/metrics").status_code == 200
+        assert client.post(BASE + "/screens/run", json={"screen": {}}).status_code == 401
 
 
 def test_chat_refinement_undo_why_not_and_confirmations(signed) -> None:
