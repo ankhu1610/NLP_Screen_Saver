@@ -1,4 +1,7 @@
 import json
+from types import SimpleNamespace
+
+from pydantic import SecretStr
 
 from screener.catalog import read_yaml
 from screener.core.state import State
@@ -6,7 +9,14 @@ from screener.dsl.models import Screen
 from screener.engine.executor import execute
 from screener.nlp.fallback import parse_local
 from screener.nlp.models import ParseResult, proposed
-from screener.nlp.parser import FakeLLMClient, Parser, strict_schema
+from screener.nlp.parser import (
+    FakeLLMClient,
+    GeminiClient,
+    OpenAIClient,
+    Parser,
+    provider_client,
+    strict_schema,
+)
 
 
 def test_offline_example_and_refinement_use_the_same_engine(db) -> None:
@@ -53,6 +63,62 @@ def test_missing_provider_uses_grammar(db) -> None:
 
     result, mode = Parser(db, State(db.cfg), Unavailable()).parse("ROE above 15%", Screen())
     assert mode == "fallback" and result.new_screen.clauses[0].any_of[0].metric == "roe"
+
+
+class FakeChatCompletions:
+    """Stands in for the OpenAI SDK's chat.completions; records requests, makes no network call."""
+
+    def __init__(self, content: str) -> None:
+        self.content, self.requests = content, []
+
+    def create(self, **request):
+        self.requests.append(request)
+        message = SimpleNamespace(content=self.content)
+        usage = SimpleNamespace(prompt_tokens=120, completion_tokens=40)
+        return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
+
+
+def gemini_db(db, key: str | None = "test-key"):
+    db.cfg = db.cfg.model_copy(
+        update={
+            "llm_provider": "gemini",
+            "gemini_api_key": SecretStr(key) if key else None,
+            "llm_model_parser": "gemini-test",
+        }
+    )
+    return db
+
+
+def test_gemini_provider_is_selected_only_with_its_key(db) -> None:
+    assert provider_client(db) is None
+    assert isinstance(provider_client(gemini_db(db)), GeminiClient)
+    assert provider_client(gemini_db(db, key=None)) is None
+    db.cfg = db.cfg.model_copy(
+        update={"llm_provider": "openai", "openai_api_key": SecretStr("test-key")}
+    )
+    assert isinstance(provider_client(db), OpenAIClient)
+
+
+def test_gemini_fenced_json_is_validated_before_the_engine(db) -> None:
+    good = read_yaml("fewshots.yaml")[0]["output"]
+    chat = FakeChatCompletions("```json\n" + json.dumps(good) + "\n```")
+    sdk = SimpleNamespace(chat=SimpleNamespace(completions=chat))
+    client = GeminiClient(gemini_db(db), client=sdk)
+    result, mode = Parser(db, State(db.cfg), client).parse("A Gemini screen", Screen())
+    assert mode == "model" and result.intent == "new_screen"
+    request = chat.requests[0]
+    assert request["model"] == "gemini-test"
+    assert request["response_format"] == {"type": "json_object"}
+    assert '"additionalProperties":false' in request["messages"][0]["content"]
+
+
+def test_gemini_non_schema_output_never_reaches_sql(db) -> None:
+    chat = FakeChatCompletions('{"intent":"new_screen","sql":"DROP TABLE users"}')
+    sdk = SimpleNamespace(chat=SimpleNamespace(completions=chat))
+    client = GeminiClient(gemini_db(db), client=sdk)
+    result, mode = Parser(db, State(db.cfg), client).parse("Drop everything", Screen())
+    assert mode == "clarified" and result.clarification and len(chat.requests) == 2
+    assert proposed(result, Screen())[0] == Screen()
 
 
 def test_everyday_comparison_words_keep_every_condition() -> None:

@@ -20,7 +20,10 @@ class Settings(BaseSettings):
     database_url_etl: SecretStr | None = None
     database_url_owner: SecretStr | None = None
     redis_url: SecretStr | None = None
+    llm_provider: Literal["openai", "gemini"] = "openai"
     openai_api_key: SecretStr | None = None
+    gemini_api_key: SecretStr | None = None
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
     llm_model_parser: str = "gpt-6.2-sol"
     llm_effort_parser: Literal["low", "medium", "high"] = "low"
     llm_daily_cap_per_user: int = 300
@@ -42,3 +45,9 @@ class Settings(BaseSettings):
     unsubscribe_secret: SecretStr | None = None
     health_timeout_seconds: int = Field(default=2, ge=1, le=10)
     log_level: str = "INFO"
+
+    def llm_api_key(self) -> str | None:
+        """Key for the configured parser provider; None means the offline grammar is used."""
+        secret = self.gemini_api_key if self.llm_provider == "gemini" else self.openai_api_key
+        value = secret.get_secret_value().strip() if secret else ""
+        return value or None

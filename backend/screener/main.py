@@ -215,7 +215,7 @@ def create_app(settings: Settings | None = None, client: LLMClient | None = None
         return {
             "demo_access": cfg.demo_access and cfg.data_source == "fixture",
             "data_source": cfg.data_source,
-            "parser": "model" if cfg.openai_api_key else "offline",
+            "parser": "model" if cfg.llm_api_key() else "offline",
             "catalog_version": "1.0",
         }
 

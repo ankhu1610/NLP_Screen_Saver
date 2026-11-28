@@ -49,6 +49,14 @@ All entries were recorded for the 25–26 November 2026 implementation.
 
 One free Render web service builds the existing React and FastAPI applications, seeds the synthetic fixture and uses disposable SQLite storage. This gives visitors a shared HTTPS address with independent sessions. Its private Prometheus endpoint is disabled. Swagger sends a browser session's current CSRF token on same-origin write requests, so each visitor can test screening directly from the docs.
 
+## Free Gemini parser provider · 28 November 2026
+
+**Context.** The plan names an OpenAI model for the runtime parser, and OpenAI has no standing free API tier. The offline grammar was tuned on the same corpus it is scored against, so it is expected to miss more free-form phrasing than its 93.9% exact-screen score suggests.
+
+**Decision.** `LLM_PROVIDER=gemini` with `GEMINI_API_KEY` selects Google Gemini through its OpenAI-compatible Chat Completions endpoint, reusing the existing `openai` SDK (no new dependency). The endpoint accepts a narrower JSON Schema subset than the strict Responses schema, so the schema is sent in the instructions with `response_format={"type": "json_object"}`. The reply is validated as `ParseResult`, repaired once on failure, and falls back to the grammar on provider errors, exactly as for OpenAI. The default provider stays `openai`, so PLAN.md behaviour is unchanged unless the variable is set.
+
+**Consequence.** A free key makes the model path demonstrable. Test and tool configurations pin both provider keys to `None`, so no test reaches the network even when `.env` holds a key. Gemini accuracy has not been measured yet; `make eval` with the Gemini settings produces that figure. The cost-budget rates still use the OpenAI defaults and overstate free-tier spend.
+
 ## Daily movers answered by fixed rules · 28 November 2026
 
 **Context.** Users ask for the "top performing stock of the day" and want variety rather than one figure. The catalog has no one-day metric, and adding one would change the snapshot schema and the pinned fixture fingerprint.

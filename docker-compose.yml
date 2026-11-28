@@ -5,7 +5,9 @@ x-api-env: &api-env
   DATABASE_URL_APP: postgresql+psycopg://screener_app:${APP_DB_PASSWORD:?run make configure}@db/screener
   DATABASE_URL_RO: postgresql+psycopg://screener_ro:${RO_DB_PASSWORD:?run make configure}@db/screener
   REDIS_URL: redis://redis:6379/0
+  LLM_PROVIDER: ${LLM_PROVIDER:-openai}
   OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+  GEMINI_API_KEY: ${GEMINI_API_KEY:-}
   LLM_MODEL_PARSER: ${LLM_MODEL_PARSER:-gpt-6.2-sol}
   LLM_EFFORT_PARSER: ${LLM_EFFORT_PARSER:-low}
   LLM_DAILY_CAP_PER_USER: ${LLM_DAILY_CAP_PER_USER:-300}

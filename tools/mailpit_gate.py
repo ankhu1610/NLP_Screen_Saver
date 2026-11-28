@@ -39,6 +39,7 @@ def main() -> None:
             runtime_mode="local",
             data_source="fixture",
             openai_api_key=None,
+            gemini_api_key=None,
             smtp_host=host,
             smtp_port=int(os.getenv("MAILPIT_SMTP_PORT", "1025")),
             unsubscribe_secret=secrets.token_hex(32),

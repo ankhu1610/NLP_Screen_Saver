@@ -27,6 +27,7 @@ if __name__ == "__main__":
         runtime_mode="local",
         data_source="fixture",
         openai_api_key=None,
+        gemini_api_key=None,
         demo_access=True,
         session_secure=False,
         smtp_host=None,

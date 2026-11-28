@@ -33,9 +33,9 @@ from screener.nlp.models import ParseResult, proposed
 from screener.nlp.parser import (
     PROMPT_VERSION,
     LLMClient,
-    OpenAIClient,
     Parser,
     ServiceUnavailable,
+    provider_client,
 )
 
 CORPUS = Path(__file__).with_name("queries.jsonl")
@@ -588,7 +588,8 @@ def write_markdown(report: dict[str, Any], output: Path, path: Path) -> None:
             "```",
             "",
             (
-                "Live mode requires OPENAI_API_KEY and reads LLM_MODEL_PARSER and LLM_EFFORT_PARSER "
+                "Live mode requires the key for LLM_PROVIDER (OPENAI_API_KEY or GEMINI_API_KEY) and reads "
+                "LLM_MODEL_PARSER and LLM_EFFORT_PARSER "
                 "from configuration. Supply all three per-million-token rates for a cost estimate. "
                 "The --enforce flag returns a nonzero exit code when a numeric target is missed."
             ),
@@ -641,16 +642,16 @@ def main() -> int:
             local_db=Path(directory) / "fixture.sqlite3",
         )
         if not live:
-            cfg = cfg.model_copy(update={"openai_api_key": None})
-        if live and not (cfg.openai_api_key and cfg.openai_api_key.get_secret_value().strip()):
-            cli.error("Live mode requires OPENAI_API_KEY. No provider call was made.")
+            cfg = cfg.model_copy(update={"openai_api_key": None, "gemini_api_key": None})
+        if live and not cfg.llm_api_key():
+            cli.error("Live mode requires the key for LLM_PROVIDER. No provider call was made.")
         db = Database(cfg)
         provider = None
         try:
             db.initialize()
             fixture_run = publish(db, *fixture(1), "fixture")
             gold = preflight(db, cases)
-            provider = OpenAIClient(db) if live else None
+            provider = provider_client(db) if live else None
             print(
                 f"{len(gold)} gold screens validated and executed on "
                 f"{fixture_run['rows_written']} securities."

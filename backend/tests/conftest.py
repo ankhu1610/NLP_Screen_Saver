@@ -33,6 +33,7 @@ def db(template: Path, tmp_path: Path) -> Iterator[Database]:
         runtime_mode="local",
         data_source="fixture",
         openai_api_key=None,
+        gemini_api_key=None,
         smtp_host=None,
         unsubscribe_secret=None,
         demo_access=True,

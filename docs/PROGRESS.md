@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## Gemini parser shipped · 29 November 2026
+
+The Gemini provider written in a side session on 28 November was reviewed and shipped. `LLM_PROVIDER=gemini` with `GEMINI_API_KEY` selects Gemini through its OpenAI-compatible endpoint; provider errors, timeouts and missing keys fall back to the offline grammar, and every reply is validated as `ParseResult` first. One real call with the project owner's key and `gemini-3.5-flash-lite` parsed "give me roe more than 40% stocks" in 1.7 s, and turned "companies earning a lot on shareholder money, roughly above 30 percent, that are not drowning in loans" into ROE above 30% plus the low-debt concept in 2.5 s, where the grammar alone returned no filters. The Render Blueprint now selects Gemini and asks for the key as a secret. The backend suite passed with 63 tests on Windows and Linux, and all ten Chromium journeys passed. The offline evaluation was regenerated unchanged at 186 of 200; Gemini's accuracy on the 200 cases has not been measured.
+
 ## Everyday comparison words · 28 November 2026
 
 On the live demo, "give me roe more than 40% stocks" returned the help hint, and "roe more than 20% and pe less than 25" silently kept only the P/E condition, because the offline grammar had no entry for "more than". The grammar now also accepts "more than", "exceeding", "in excess of", "no more than", "not more than", "not less than", "fewer than" and "lesser than"; "up to" stays reserved for result limits. A new parser test covers seven phrasings, including the dropped-condition case. The 200-case offline evaluation was unchanged at 186 passed, 98.5% intent accuracy and 93.9% exact screen match, and the backend suite passed on Linux with 60 tests.
