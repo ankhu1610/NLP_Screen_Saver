@@ -4,6 +4,22 @@ Ask a question about Indian equities, see the filters it produced, and inspect t
 
 ![A six-company screen with its filters and results](docs/demo/screen-results.png)
 
+## How it works
+
+You type a question. The app turns it into filters, checks each filter against a fixed catalog of 53 metrics, runs the screen on stored market data and shows every matching company with the numbers behind the match. No language model writes database queries: a built-in grammar, or an optional model, only produces a structured screen, and that screen is validated before anything runs.
+
+| Project 6 requirement | What to try | Where it lives |
+| --- | --- | --- |
+| 1. Natural-language interface | Type *Find profitable companies with low debt and increasing revenue* in the chat panel | `backend/screener/nlp`, `frontend/src/routes/Screener.tsx` |
+| 2. Structured, validated conditions | The filter chips above the results; an unknown metric is rejected with an error | `backend/screener/dsl` |
+| 3. Fundamental, technical and market data | 53 metrics across profitability, balance sheet, growth, valuation, dividends, returns and technical indicators | `catalog/metrics.yaml`, `backend/screener/data` |
+| 4. The example query | Six matches on the sample data, each with assumption chips for profitable, low debt and increasing revenue | `catalog/concepts.yaml` |
+| 5. Why each stock matches | Open any row, or ask *Why isn't FX07 in the list?* | `backend/screener/engine/explain.py` |
+| 6. Save screens and create alerts | **Save**, then **Alert**; a change in the data creates a notification and an email | `backend/screener/alerts` |
+| 7. Conversational discovery | Follow up with *Only Information Technology*, undo it, or ask *top gainers today* and *compare this week's top 5 with last week's* | `backend/screener/chat`, `backend/screener/engine/daily_movers.py` |
+
+The app has two datasets. The default is 40 synthetic companies (FX01 to FX40) frozen on 20 November 2026, so every demo gives the same answers; those names and dates are not real. With `DATA_SOURCE=live` it loads real NSE end-of-day prices and fundamentals, described under [Data and verification](#data-and-verification).
+
 ## Run the demo
 
 From the project directory, run these three commands with Python 3, GNU Make, Docker Engine and Docker Compose v2.24.4 or later. The first command builds the stack and creates local credentials. The fixture and the language fallback run without a market-data account or model key.
@@ -45,6 +61,7 @@ The free service sleeps after 15 idle minutes. Its first request can take about 
 
 - **Screen and refine.** Ask for metric comparisons, sector and index filters, intervals, percentiles or named concepts. The results show assumptions, warnings, coverage and a count after each filter. Adjust a chip, change the sort or undo a refinement.
 - **Inspect a company.** Open its row for evidence, annual revenue and price charts. Why-not explanations show failed conditions, missing data, or position outside a requested top N.
+- **Market movers.** Ask *top gainers today* or *compare this week's top 5 with last week's*. Answers always cover the NIFTY 50 and rank several measures: the day's or week's return, traded value, volume against normal, distance from the 52-week high, 1-month return and trend. A stock whose price moved more than 40% in one session, which usually means a split or bonus the price feed has not adjusted, is named and left out.
 - **Save and monitor.** Create an account for a reusable workspace. Save a named definition, create entry/exit, stock-condition or weekly-digest alerts, and view their event history in Alerts.
 - **Use the API.** Account settings can issue personal tokens with read or read/write scope. The OpenAPI contract is available from [the running API](http://localhost:8080/api/docs) and [the repository](docs/openapi.json).
 
