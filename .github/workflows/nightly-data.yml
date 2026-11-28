@@ -1,0 +1,50 @@
+name: Nightly NIFTY 50 data
+# Builds real NIFTY 50 end-of-day data into one SQLite file and publishes it as the
+# `nifty50-data` release asset. The free Render service downloads it when it starts.
+# A failed run publishes nothing, so the site keeps the previous night's data.
+on:
+  schedule:
+    - cron: "30 13 * * 1-5" # 19:00 IST on weekdays, after the NSE close and bhavcopy
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nightly-data
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RUNTIME_MODE: local
+      DATA_SOURCE: live
+      LOCAL_DB: ${{ github.workspace }}/data/local/build.sqlite3
+      PACKAGED: ${{ github.workspace }}/data/local/nifty50.sqlite3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: {version: '0.13.10'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: uv sync --project backend --frozen --no-dev
+      - name: Load the real NIFTY 50
+        working-directory: backend
+        run: .venv/bin/python -m screener.data.etl.cli run publish --source live --universe NIFTY50 --min-core-coverage 90
+      - name: Package and verify
+        working-directory: backend
+        run: .venv/bin/python -m screener.data.release package "$LOCAL_DB" "$PACKAGED" | tee "$RUNNER_TEMP/summary.json"
+      - name: Publish the release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Nightly NIFTY 50 end-of-day data for the free deployment: $(cat "$RUNNER_TEMP/summary.json")"
+          if ! gh release view nifty50-data >/dev/null 2>&1; then
+            gh release create nifty50-data --title "NIFTY 50 data" --notes "$notes" --latest=false
+          fi
+          gh release upload nifty50-data "$PACKAGED" --clobber
+          gh release edit nifty50-data --notes "$notes"
+      - name: Restart the website so it loads tonight's data
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK" ]; then curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK" > /dev/null; echo "Render redeploy requested"; else echo "RENDER_DEPLOY_HOOK not set; the site picks up the data on its next start"; fi

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: nl-stock-screener-demo
+    name: nl-stock-screener
     runtime: python
     plan: free
     buildCommand: >-
@@ -9,9 +9,11 @@ services:
       cd frontend &&
       npx --yes pnpm@11.25.0 install --frozen-lockfile --prod=false &&
       npx --yes pnpm@11.25.0 run build
+    # Downloads the nightly NIFTY 50 database from the repository's `nifty50-data` release.
+    # If it is missing or fails a check, the synthetic fixture is loaded so the site still starts.
     startCommand: >-
       cd backend &&
-      .venv/bin/python -m screener.data.etl.cli run publish --source fixture &&
+      export DATA_SOURCE="$(.venv/bin/python -m screener.data.release install)" &&
       exec .venv/bin/python -m uvicorn screener.main:create_app --factory --host 0.0.0.0 --port "$PORT"
     healthCheckPath: /readyz
     envVars:
@@ -23,10 +25,14 @@ services:
         value: .venv
       - key: RUNTIME_MODE
         value: local
-      - key: DATA_SOURCE
-        value: fixture
       - key: LOCAL_DB
-        value: /tmp/nl-screener-demo.sqlite3
+        value: /tmp/nl-screener.sqlite3
+      # owner/name of this GitHub repository, entered when the Blueprint is created.
+      - key: DATA_SNAPSHOT_REPO
+        sync: false
+      # Only for a private repository: a fine-grained token with read access to its contents.
+      - key: DATA_SNAPSHOT_TOKEN
+        sync: false
       - key: DEMO_ACCESS
         value: "true"
       - key: SESSION_SECURE

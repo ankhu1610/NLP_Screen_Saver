@@ -45,17 +45,16 @@ python tools/project.py local
 
 In a second terminal, `python tools/project.py local-demo-alert` publishes day two against the same database. The daily scheduler and captured email are part of the Compose setup. Most Make targets have the same name in `python tools/project.py <command>`, including on Windows without Make.
 
-## Give testers a public URL
+## Deploy for free with real NIFTY 50 data
 
-The included [Render Blueprint](render.yaml) deploys the web app, Swagger UI and API together on one free HTTPS service. It seeds 40 synthetic companies on startup and uses the offline parser. A visitor can test the API without creating an account or entering an OpenAI key.
+Two free services work together. A GitHub Actions job, [Nightly NIFTY 50 data](.github/workflows/nightly-data.yml), loads the real NIFTY 50 at 19:00 IST on weekdays, checks the result and publishes it as one small SQLite file (about 3 MB) on the repository's `nifty50-data` release. The Render web service in [render.yaml](render.yaml) downloads that file when it starts and checks it again. If the file is missing or fails a check, the site starts with the synthetic sample data instead and shows the fixture badge, so it never fails to start. A failed nightly run publishes nothing, so the site keeps the previous night's data.
 
-1. Push this branch to a GitHub repository that you can connect to Render. A private repository works. If this checkout has no remote, create an empty repository on GitHub, then run `git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git` and `git push -u origin HEAD` from the project directory. Keep the generated local `.env` out of Git.
-2. In the Render Dashboard choose **New → Blueprint**, connect the repository, and select the branch containing `render.yaml`. Review the single **Free** web service and click **Deploy Blueprint**. [Render setup instructions](https://render.com/docs/infrastructure-as-code#setup)
-3. Once the service is **Live**, open its assigned HTTPS address. Share **`/screener`** for the app, **`/api/docs`** for interactive testing, or **`/api/v1/openapi.json`** to import the contract into an API client.
+1. Push this repository to GitHub. Under **Actions**, open **Nightly NIFTY 50 data** and choose **Run workflow** once so the first data file exists; it takes about five minutes. **Releases** then lists `nifty50-data` with `nifty50.sqlite3`.
+2. For a private repository, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) for this repository only, with **Contents: Read-only**. A public repository needs no token.
+3. In the [Render Dashboard](https://dashboard.render.com) choose **New → Blueprint** and connect the repository. Enter `DATA_SNAPSHOT_REPO` as `owner/name`, and `DATA_SNAPSHOT_TOKEN` for a private repository, then click **Deploy Blueprint**. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code#setup)
+4. Optional, for same-evening updates: copy the **Deploy Hook** URL from the Render service's settings and save it as the repository secret `RENDER_DEPLOY_HOOK`. The nightly job then restarts the site after publishing.
 
-In Swagger, expand **GET /api/v1/metrics**, choose **Try it out → Execute**, and the metric catalog appears. For a screen, execute **POST /api/v1/auth/demo** once, then **POST /api/v1/screens/run** with the prefilled example. The response contains five companies. Each browser gets its own session. For scripts, use a personal read token from **Account** or pass the demo session cookie and returned CSRF token together.
-
-The free service sleeps after 15 idle minutes. Its first request can take about a minute, and a spin-down, restart or redeploy resets locally stored accounts, tokens and saved screens. The demo rebuilds its sample data at startup. The scheduled market-data worker and SMTP delivery use the [production Compose deployment](docs/architecture.md#production-configuration). [Render free service limits](https://render.com/docs/free#free-web-services)
+Visitors create an account on the sign-in page; the instant demo workspace exists only with sample data. To try the API, sign in on the site and open **`/api/docs`** in the same browser. On the free plan the service sleeps after 15 idle minutes and takes about a minute to wake, downloading the latest data each time it starts. Accounts and saved screens reset when it restarts because its storage is temporary. Scheduled alert delivery by email needs the [production Compose deployment](docs/architecture.md#production-configuration). [Render free service limits](https://render.com/docs/free#free-web-services)
 
 ## Work with the screener
 

@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     runtime_mode: Literal["local", "compose"] = "local"
     data_source: Literal["fixture", "live"] = "fixture"
     local_db: Path = ROOT / "data/local/screener.sqlite3"
+    data_snapshot_repo: str | None = None
+    data_snapshot_token: SecretStr | None = None
     database_url_app: SecretStr | None = None
     database_url_ro: SecretStr | None = None
     database_url_etl: SecretStr | None = None

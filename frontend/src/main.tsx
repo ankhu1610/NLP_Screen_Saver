@@ -59,7 +59,8 @@ function StockRoute() {
 function App() {
   const qc = useQueryClient(),
     nav = useNavigate(),
-    [toast, setToast] = useState("");
+    [toast, setToast] = useState(""),
+    [demoAvailable, setDemoAvailable] = useState(false);
   const auth = useQuery({
     queryKey: ["account"],
     staleTime: Infinity,
@@ -72,6 +73,8 @@ function App() {
         if (!(e instanceof ApiError && e.status === 401)) throw e;
       }
       const cfg = await api<{ demo_access: boolean }>("/config");
+      // The demo workspace exists only for the synthetic fixture, not for live data.
+      setDemoAvailable(cfg.demo_access);
       if (cfg.demo_access && !sessionStorage.getItem("nl-signed-out")) {
         const me = await api<Account>("/auth/demo", "POST", {});
         setCsrf(me.csrf_token);
@@ -183,18 +186,20 @@ function App() {
         ) : !me ? (
           <div className="access">
             <Access onAccount={start} />
-            <button
-              className="text-btn"
-              onClick={async () => {
-                try {
-                  start(await api<Account>("/auth/demo", "POST", {}));
-                } catch (e) {
-                  setToast(messageOf(e));
-                }
-              }}
-            >
-              Open fixture workspace
-            </button>
+            {demoAvailable ? (
+              <button
+                className="text-btn"
+                onClick={async () => {
+                  try {
+                    start(await api<Account>("/auth/demo", "POST", {}));
+                  } catch (e) {
+                    setToast(messageOf(e));
+                  }
+                }}
+              >
+                Open fixture workspace
+              </button>
+            ) : null}
           </div>
         ) : (
           <Routes>
