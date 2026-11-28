@@ -2,7 +2,7 @@
 
 The offline run passed every labeled check on **186 of 200 cases**. The corpus contains 275 user messages and 165 cases with an expected screen. All 200 reference screens passed semantic validation and fixture execution before scoring.
 
-The run used the deterministic offline grammar on 2026-11-26. The fixture contains 40 securities as of 2026-11-20.
+The run used the deterministic offline grammar on 2026-11-29. The fixture contains 40 securities as of 2026-11-20.
 
 ## Results
 
@@ -19,7 +19,7 @@ The run used the deterministic offline grammar on 2026-11-26. The fixture contai
 | Unsupported recall | 0.900 | ≥ 0.900 | Yes |
 | Adversarial state changes | 0 | 0 | Yes |
 
-Parser time at p95 was 7.675 ms for cache misses. The run had 0 cache hits. The parser asked for clarification on 10 final turns. The labels called for 10, with 10 in common.
+Parser time at p95 was 8.994 ms for cache misses. The run had 0 cache hits. The parser asked for clarification on 10 final turns. The labels called for 10, with 10 in common.
 
 Provider tokens totaled 0 input, 0 cached input and 0 output. Estimated provider cost was USD 0.000000.
 
@@ -75,9 +75,9 @@ uv run --frozen python -m tests.eval.run_eval --mode offline
 uv run --frozen python -m tests.eval.run_eval --mode live --enforce
 ```
 
-Live mode requires OPENAI_API_KEY and reads LLM_MODEL_PARSER and LLM_EFFORT_PARSER from configuration. Supply all three per-million-token rates for a cost estimate. The --enforce flag returns a nonzero exit code when a numeric target is missed.
+Live mode requires the key for LLM_PROVIDER (OPENAI_API_KEY or GEMINI_API_KEY) and reads LLM_MODEL_PARSER and LLM_EFFORT_PARSER from configuration. Supply all three per-million-token rates for a cost estimate. The --enforce flag returns a nonzero exit code when a numeric target is missed.
 
-Corpus SHA-256 `bd3a38f449951680235f0973aaa08cd279917e6f6bae5de1b3d70e302ee703c1`. Catalog version `1.0`, prompt version `1.1.0`. [Complete case results](../eval_results/2026-11-26-offline.json)
+Corpus SHA-256 `bd3a38f449951680235f0973aaa08cd279917e6f6bae5de1b3d70e302ee703c1`. Catalog version `1.0`, prompt version `1.1.0`. [Complete case results](../eval_results/2026-11-29-offline.json)
 
 ## Failed cases
 

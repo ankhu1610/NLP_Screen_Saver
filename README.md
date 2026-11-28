@@ -52,9 +52,22 @@ Two free services work together. A GitHub Actions job, [Nightly NIFTY 50 data](.
 1. Push this repository to GitHub. Under **Actions**, open **Nightly NIFTY 50 data** and choose **Run workflow** once so the first data file exists; it takes about five minutes. **Releases** then lists `nifty50-data` with `nifty50.sqlite3`.
 2. For a private repository, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) for this repository only, with **Contents: Read-only**. A public repository needs no token.
 3. In the [Render Dashboard](https://dashboard.render.com) choose **New → Blueprint** and connect the repository. Enter `DATA_SNAPSHOT_REPO` as `owner/name`, and `DATA_SNAPSHOT_TOKEN` for a private repository, then click **Deploy Blueprint**. [Render Blueprint setup](https://render.com/docs/infrastructure-as-code#setup)
-4. Optional, for same-evening updates: copy the **Deploy Hook** URL from the Render service's settings and save it as the repository secret `RENDER_DEPLOY_HOOK`. The nightly job then restarts the site after publishing.
+4. Optional, for free-form questions: create a free key at [Google AI Studio](https://aistudio.google.com/apikey) and enter it as `GEMINI_API_KEY` in the Render service's **Environment**. The Blueprint already selects Gemini; without a key the offline grammar answers every question.
+5. Optional, for same-evening updates: copy the **Deploy Hook** URL from the Render service's settings and save it as the repository secret `RENDER_DEPLOY_HOOK`. The nightly job then restarts the site after publishing.
 
 Visitors create an account on the sign-in page; the instant demo workspace exists only with sample data. To try the API, sign in on the site and open **`/api/docs`** in the same browser. On the free plan the service sleeps after 15 idle minutes and takes about a minute to wake, downloading the latest data each time it starts. Accounts and saved screens reset when it restarts because its storage is temporary. Scheduled alert delivery by email needs the [production Compose deployment](docs/architecture.md#production-configuration). [Render free service limits](https://render.com/docs/free#free-web-services)
+
+## Use a free language model (Google Gemini)
+
+The app runs without any model key. To let a model handle free-form phrasing, create a free key at [Google AI Studio](https://aistudio.google.com/apikey) and add these lines to `.env`, then restart the app:
+
+```sh
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your-key
+LLM_MODEL_PARSER=gemini-3.5-flash-lite
+```
+
+Use a model listed in AI Studio; on the free tier the larger Flash models often return 503 (overloaded), while the Flash-Lite models respond. Every reply is validated against the screen schema before it runs; if Gemini is unavailable or over its free quota, the offline grammar answers instead. `GET /api/v1/config` reports `"parser": "model"` once the key is picked up.
 
 ## Work with the screener
 

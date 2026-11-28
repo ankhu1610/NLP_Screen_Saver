@@ -63,7 +63,7 @@ class OpenAIClient:
     def __init__(self, db: Database) -> None:
         cfg = db.cfg
         self.client = OpenAI(
-            api_key=cfg.openai_api_key.get_secret_value() if cfg.openai_api_key else None,
+            api_key=cfg.llm_api_key(),
             timeout=20,
             max_retries=1,
         )
@@ -98,6 +98,58 @@ class OpenAIClient:
         }
 
 
+class GeminiClient:
+    """Google Gemini through its OpenAI-compatible Chat Completions endpoint.
+
+    The endpoint's structured-output support covers a narrower JSON Schema subset than the
+    strict schema above, so the schema travels in the instructions and the response is forced
+    to be a JSON object. The caller still validates it as ParseResult before anything else runs.
+    """
+
+    def __init__(self, db: Database, client: Any | None = None) -> None:
+        cfg = db.cfg
+        self.client = client or OpenAI(
+            api_key=cfg.llm_api_key(),
+            base_url=cfg.gemini_base_url,
+            timeout=20,
+            max_retries=1,
+        )
+        self.model = cfg.llm_model_parser
+        self.schema = json.dumps(strict_schema(), separators=(",", ":"))
+
+    def complete(self, system: str, dynamic: str) -> tuple[str, dict[str, int]]:
+        response = self.client.chat.completions.create(
+            model=self.model,
+            max_tokens=2000,
+            response_format={"type": "json_object"},
+            messages=[
+                {
+                    "role": "system",
+                    "content": system
+                    + "\nReturn exactly one JSON object that matches this JSON Schema: "
+                    + self.schema,
+                },
+                {"role": "user", "content": dynamic},
+            ],
+        )
+        text = (response.choices[0].message.content or "").strip()
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+        usage = response.usage
+        return text, {
+            "input_tokens": usage.prompt_tokens if usage else 0,
+            "output_tokens": usage.completion_tokens if usage else 0,
+            "cached_tokens": 0,
+        }
+
+
+def provider_client(db: Database) -> LLMClient | None:
+    """The configured runtime parser client, or None for the offline grammar."""
+    if not db.cfg.llm_api_key():
+        return None
+    return GeminiClient(db) if db.cfg.llm_provider == "gemini" else OpenAIClient(db)
+
+
 def prompt() -> str:
     catalog = [(m.id, m.label, m.unit, m.synonyms) for m in CATALOG.metrics.values()]
     concepts = [(k, v["phrases"]) for k, v in CATALOG.concepts.items()]
@@ -128,9 +180,7 @@ def redact(text: str) -> str:
 class Parser:
     def __init__(self, db: Database, state: State, client: LLMClient | None = None) -> None:
         self.db, self.state = db, state
-        self.client = (
-            client if client is not None else OpenAIClient(db) if db.cfg.openai_api_key else None
-        )
+        self.client = client if client is not None else provider_client(db)
         self.system = prompt()
 
     def parse(
