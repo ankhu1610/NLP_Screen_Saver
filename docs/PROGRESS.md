@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## Daily movers answer · 28 November 2026
+
+Chat questions such as "top performing stock of the day" previously fell back to the help hint because no measure covered a single session. They now return a ranking of the latest session across six measures: one-day gain, traded value on the day, volume relative to the 20-day average, distance from the 52-week high, 1-month return and distance above the 200-day average. Stocks that rank well on most measures are listed first with their average percentile and RSI. The logic is contained in `backend/screener/engine/daily_movers.py`, with a short hook in the chat route and a line-break style for chat bubbles. Five new tests cover detection, ordering, a hand calculation of the leading one-day gain from published closes, index scoping and the chat flow. Ruff, the backend tests (48), the frontend lint, type check and build, the unchanged OpenAPI contract and all ten Chromium journeys passed. Strict mypy passed on nine source files inside the API's Linux image because Windows Application Control blocked mypy's compiled `librt` module on this host. The rebuilt Compose stack answered the original question in the browser.
+
 ## Public demo preparation · 26 November 2026
 
 The [Render configuration](../render.yaml) passed local validation against the provider’s Blueprint schema. The shared project check passed with 40 backend tests, and all ten Chromium journeys passed. One journey opened Swagger, started a fresh demo session and executed the example screen to retrieve five rows. The local screener was restarted with the updated documentation assets. Public provisioning requires the project owner to connect a Git repository and deploy the Blueprint in their Render workspace. [Publishing steps](../README.md#give-testers-a-public-url)
