@@ -53,3 +53,23 @@ def test_missing_provider_uses_grammar(db) -> None:
 
     result, mode = Parser(db, State(db.cfg), Unavailable()).parse("ROE above 15%", Screen())
     assert mode == "fallback" and result.new_screen.clauses[0].any_of[0].metric == "roe"
+
+
+def test_everyday_comparison_words_keep_every_condition() -> None:
+    cases = {
+        "give me roe more than 40% stocks": [("roe", "gt", 40.0)],
+        "stocks having roe of more than 40%": [("roe", "gt", 40.0)],
+        "roe exceeding 40%": [("roe", "gt", 40.0)],
+        "roe in excess of 30%": [("roe", "gt", 30.0)],
+        "pe not more than 15": [("pe_ttm", "lte", 15.0)],
+        "debt to equity no more than 0.5": [("debt_to_equity", "lte", 0.5)],
+        "roe more than 20% and pe less than 25": [("roe", "gt", 20.0), ("pe_ttm", "lt", 25.0)],
+    }
+    for text, expected in cases.items():
+        result = parse_local(text, Screen())
+        assert result.intent == "new_screen" and result.new_screen is not None, text
+        found = [
+            (c.any_of[0].metric, c.any_of[0].op, c.any_of[0].value)
+            for c in result.new_screen.clauses
+        ]
+        assert found == expected, text
