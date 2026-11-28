@@ -16,7 +16,7 @@ from screener.db.session import Database, now, owned, uid
 from screener.dsl.models import Patch, Screen, Strict
 from screener.dsl.patches import apply
 from screener.dsl.validator import Invalid
-from screener.engine.daily_movers import asks_for_daily_movers, daily_movers
+from screener.engine.daily_movers import daily_movers, movers_request, weekly_movers
 from screener.engine.executor import Result, execute, explain_symbol
 from screener.nlp.models import proposed
 from screener.nlp.parser import ServiceUnavailable
@@ -234,17 +234,20 @@ def message(item: str, body: Message, request: Request) -> StreamingResponse:
         try:
             yield sse("status", {"stage": "parsing"})
             current = Screen.model_validate(row["screen"])
-            if asks_for_daily_movers(body.message):
+            movers = movers_request(body.message)
+            if movers:
                 # Answered by fixed rules over published prices; the current screen is kept.
                 yield sse("status", {"stage": "running"})
-                report = daily_movers(db, current.universe)
+                period, top = movers
+                report = (weekly_movers if period == "week" else daily_movers)(db, top)
                 text = report.summary()
+                kind = period.replace("day", "daily").replace("week", "weekly") + "_movers"
                 turns = row["messages"] + [
                     {"role": "user", "intent": None, "text": body.message},
-                    {"role": "assistant", "intent": "daily_movers", "text": text, "diff": []},
+                    {"role": "assistant", "intent": kind, "text": text, "diff": []},
                 ]
                 updated = persist(db, row, current, list(row["history"]), turns, row["title"])
-                yield sse("daily_movers", report.model_dump())
+                yield sse(kind, report.model_dump())
                 yield sse("message", {"text": text, "unsupported": []})
                 yield sse("done", {"message_id": uid(), "conversation": updated})
                 return
