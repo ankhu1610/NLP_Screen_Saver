@@ -48,3 +48,11 @@ All entries were recorded for the 25–26 November 2026 implementation.
 ## Public testing deployment · 26 November 2026
 
 One free Render web service builds the existing React and FastAPI applications, seeds the synthetic fixture and uses disposable SQLite storage. This gives visitors a shared HTTPS address with independent sessions. Its private Prometheus endpoint is disabled. Swagger sends a browser session's current CSRF token on same-origin write requests, so each visitor can test screening directly from the docs.
+
+## Daily movers answered by fixed rules · 28 November 2026
+
+**Context.** Users ask for the "top performing stock of the day" and want variety rather than one figure. The catalog has no one-day metric, and adding one would change the snapshot schema and the pinned fixture fingerprint.
+
+**Decision.** A fixed grammar in `engine/daily_movers.py` recognises daily-performance questions before the parser runs, so the language model is never involved. The one-day change and traded value are computed from the two latest universe-wide sessions in `prices_daily`, read through the application role because the read-only role is limited to the snapshot and annual financials. The other four measures come from existing snapshot metrics through `CATALOG.column()`. The universe follows the current screen and the screen itself is left unchanged. Questions containing advice words or a single stock symbol keep their existing intents, and the reply avoids recommendation language.
+
+**Consequence.** No schema, fixture, API contract or dependency changed. The answer is text in the chat thread; the structured report is also streamed as a `daily_movers` event for future UI use.

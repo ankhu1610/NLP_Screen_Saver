@@ -469,6 +469,7 @@ small {
 .turn p {
   margin: 3px 0;
   overflow-wrap: anywhere;
+  white-space: pre-line;
 }
 .diff,
 .followups,
