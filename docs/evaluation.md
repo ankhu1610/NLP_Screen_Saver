@@ -19,7 +19,7 @@ The run used the deterministic offline grammar on 2026-11-29. The fixture contai
 | Unsupported recall | 0.900 | ≥ 0.900 | Yes |
 | Adversarial state changes | 0 | 0 | Yes |
 
-Parser time at p95 was 8.994 ms for cache misses. The run had 0 cache hits. The parser asked for clarification on 10 final turns. The labels called for 10, with 10 in common.
+Parser time at p95 was 18.341 ms for cache misses. The run had 0 cache hits. The parser asked for clarification on 10 final turns. The labels called for 10, with 10 in common.
 
 Provider tokens totaled 0 input, 0 cached input and 0 output. Estimated provider cost was USD 0.000000.
 

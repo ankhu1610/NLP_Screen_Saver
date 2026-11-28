@@ -17,3 +17,6 @@
 - id: intraday_moves
   phrases: ["intraday","intra-day","intraday moves","live ticks","last hour","last 15 minutes","real-time price","real time price","opening range"]
   message: "Price filters use daily closing data. Intraday movement is unavailable."
+- id: esg_governance
+  phrases: ["ESG","ESG score","ESG scores","ESG rating","ESG ratings","sustainability score","sustainability rating","carbon emissions","governance score","corporate governance","good management","management quality","quality of management","good governance"]
+  message: "The dataset has no ESG, sustainability or management-quality scores."

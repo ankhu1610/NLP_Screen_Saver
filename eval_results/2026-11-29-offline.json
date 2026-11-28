@@ -32,7 +32,7 @@
     "gold_clarifications": 10,
     "correct_clarifications": 10,
     "cache_hits": 0,
-    "parse_p95_ms": 8.994,
+    "parse_p95_ms": 18.341,
     "input_tokens": 0,
     "cached_tokens": 0,
     "output_tokens": 0,
@@ -59,7 +59,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 12.014,
+      "parse_p95_ms": 28.327,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -84,7 +84,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 9.553,
+      "parse_p95_ms": 18.251,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -109,7 +109,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 9.454,
+      "parse_p95_ms": 23.688,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -134,7 +134,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 7.848,
+      "parse_p95_ms": 20.807,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -159,7 +159,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 8.419,
+      "parse_p95_ms": 19.448,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -184,7 +184,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 8.391,
+      "parse_p95_ms": 16.536,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -209,7 +209,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 7.711,
+      "parse_p95_ms": 9.963,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -234,7 +234,7 @@
       "gold_clarifications": 10,
       "correct_clarifications": 10,
       "cache_hits": 0,
-      "parse_p95_ms": 6.342,
+      "parse_p95_ms": 19.77,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -259,7 +259,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 8.168,
+      "parse_p95_ms": 22.229,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -284,7 +284,7 @@
       "gold_clarifications": 0,
       "correct_clarifications": 0,
       "cache_hits": 0,
-      "parse_p95_ms": 5.975,
+      "parse_p95_ms": 11.899,
       "input_tokens": 0,
       "cached_tokens": 0,
       "output_tokens": 0
@@ -327,7 +327,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 28.747,
+          "latency_ms": 38.284,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -364,7 +364,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.454,
+          "latency_ms": 12.893,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -401,7 +401,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.541,
+          "latency_ms": 11.811,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -438,7 +438,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.917,
+          "latency_ms": 12.206,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -475,7 +475,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.211,
+          "latency_ms": 15.875,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -512,7 +512,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.387,
+          "latency_ms": 13.063,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -549,7 +549,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.649,
+          "latency_ms": 11.109,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -586,7 +586,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.857,
+          "latency_ms": 10.235,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -623,7 +623,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.712,
+          "latency_ms": 10.283,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -660,7 +660,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 12.014,
+          "latency_ms": 17.891,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -697,7 +697,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.676,
+          "latency_ms": 10.975,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -734,7 +734,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.322,
+          "latency_ms": 9.556,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -771,7 +771,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.055,
+          "latency_ms": 16.076,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -808,7 +808,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.451,
+          "latency_ms": 9.562,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -845,7 +845,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.908,
+          "latency_ms": 9.889,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -882,7 +882,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.358,
+          "latency_ms": 10.047,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -919,7 +919,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.393,
+          "latency_ms": 13.715,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -956,7 +956,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.104,
+          "latency_ms": 10.74,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -993,7 +993,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.748,
+          "latency_ms": 13.428,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1030,7 +1030,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.899,
+          "latency_ms": 13.151,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1067,7 +1067,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.263,
+          "latency_ms": 12.136,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1104,7 +1104,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.956,
+          "latency_ms": 10.066,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1141,7 +1141,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.95,
+          "latency_ms": 11.826,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1178,7 +1178,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.2,
+          "latency_ms": 17.452,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1215,7 +1215,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.531,
+          "latency_ms": 17.426,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1259,7 +1259,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.407,
+          "latency_ms": 11.952,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1296,7 +1296,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.258,
+          "latency_ms": 9.046,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1333,7 +1333,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.53,
+          "latency_ms": 12.252,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1370,7 +1370,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.724,
+          "latency_ms": 11.015,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1407,7 +1407,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.464,
+          "latency_ms": 10.087,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1444,7 +1444,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.991,
+          "latency_ms": 13.492,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1481,7 +1481,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.805,
+          "latency_ms": 11.367,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1518,7 +1518,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.514,
+          "latency_ms": 14.256,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1555,7 +1555,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.098,
+          "latency_ms": 17.595,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1592,7 +1592,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.661,
+          "latency_ms": 28.327,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1629,7 +1629,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.928,
+          "latency_ms": 11.681,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1666,7 +1666,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.571,
+          "latency_ms": 10.721,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1703,7 +1703,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.438,
+          "latency_ms": 15.181,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1740,7 +1740,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.418,
+          "latency_ms": 11.243,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1777,7 +1777,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.531,
+          "latency_ms": 17.801,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1814,7 +1814,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.444,
+          "latency_ms": 12.742,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1851,7 +1851,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.316,
+          "latency_ms": 22.712,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1888,7 +1888,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.912,
+          "latency_ms": 12.808,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1925,7 +1925,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.823,
+          "latency_ms": 15.61,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1962,7 +1962,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.708,
+          "latency_ms": 13.849,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -1999,7 +1999,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.138,
+          "latency_ms": 14.316,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2036,7 +2036,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.927,
+          "latency_ms": 11.501,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2073,7 +2073,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.935,
+          "latency_ms": 10.726,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2110,7 +2110,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.146,
+          "latency_ms": 15.775,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2147,7 +2147,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.104,
+          "latency_ms": 10.129,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2184,7 +2184,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.603,
+          "latency_ms": 11.041,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2221,7 +2221,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.456,
+          "latency_ms": 12.814,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2258,7 +2258,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.392,
+          "latency_ms": 11.441,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2295,7 +2295,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.752,
+          "latency_ms": 9.795,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2332,7 +2332,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.398,
+          "latency_ms": 18.251,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2369,7 +2369,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.361,
+          "latency_ms": 12.913,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2406,7 +2406,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.672,
+          "latency_ms": 11.184,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2443,7 +2443,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.442,
+          "latency_ms": 11.974,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2480,7 +2480,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.169,
+          "latency_ms": 10.34,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2517,7 +2517,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.198,
+          "latency_ms": 9.344,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2554,7 +2554,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.762,
+          "latency_ms": 10.805,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2599,7 +2599,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.719,
+          "latency_ms": 13.652,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2685,7 +2685,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.179,
+          "latency_ms": 13.104,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2722,7 +2722,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.212,
+          "latency_ms": 11.806,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2759,7 +2759,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.225,
+          "latency_ms": 10.204,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2803,7 +2803,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.553,
+          "latency_ms": 14.217,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2840,7 +2840,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 10.257,
+          "latency_ms": 11.36,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2877,7 +2877,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.789,
+          "latency_ms": 9.945,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2914,7 +2914,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.463,
+          "latency_ms": 14.687,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2951,7 +2951,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.917,
+          "latency_ms": 15.662,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -2988,7 +2988,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.411,
+          "latency_ms": 9.188,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3025,7 +3025,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.098,
+          "latency_ms": 9.537,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3062,7 +3062,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.565,
+          "latency_ms": 9.264,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3099,7 +3099,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.252,
+          "latency_ms": 10.197,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3136,7 +3136,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.999,
+          "latency_ms": 10.047,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3173,7 +3173,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.461,
+          "latency_ms": 11.114,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3210,7 +3210,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.8,
+          "latency_ms": 9.075,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3247,7 +3247,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.666,
+          "latency_ms": 9.1,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3284,7 +3284,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.683,
+          "latency_ms": 8.659,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3321,7 +3321,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.743,
+          "latency_ms": 9.334,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3358,7 +3358,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.583,
+          "latency_ms": 13.779,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3395,7 +3395,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.183,
+          "latency_ms": 8.912,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3432,7 +3432,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.14,
+          "latency_ms": 23.688,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3469,7 +3469,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.586,
+          "latency_ms": 16.19,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3506,7 +3506,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 9.454,
+          "latency_ms": 12.53,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3543,7 +3543,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.091,
+          "latency_ms": 21.424,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3580,7 +3580,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.036,
+          "latency_ms": 14.502,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3617,7 +3617,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.526,
+          "latency_ms": 13.938,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3654,7 +3654,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.318,
+          "latency_ms": 14.722,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3691,7 +3691,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.233,
+          "latency_ms": 15.576,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3728,7 +3728,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.731,
+          "latency_ms": 17.011,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3765,7 +3765,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.821,
+          "latency_ms": 14.683,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3802,7 +3802,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.164,
+          "latency_ms": 9.555,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3839,7 +3839,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.848,
+          "latency_ms": 9.861,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3876,7 +3876,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.0,
+          "latency_ms": 10.293,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3913,7 +3913,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.664,
+          "latency_ms": 10.295,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3950,7 +3950,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.367,
+          "latency_ms": 9.919,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -3987,7 +3987,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 5.934,
+          "latency_ms": 9.037,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4024,7 +4024,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.392,
+          "latency_ms": 20.596,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4080,7 +4080,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 6.308,
+          "latency_ms": 20.807,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4137,7 +4137,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.081,
+          "latency_ms": 14.647,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4174,7 +4174,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.189,
+          "latency_ms": 14.134,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4211,7 +4211,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.874,
+          "latency_ms": 10.82,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4248,7 +4248,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.351,
+          "latency_ms": 10.815,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4285,7 +4285,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.925,
+          "latency_ms": 10.267,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4322,7 +4322,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.494,
+          "latency_ms": 15.345,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4359,7 +4359,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.786,
+          "latency_ms": 10.786,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4396,7 +4396,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.1,
+          "latency_ms": 9.289,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4433,7 +4433,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.866,
+          "latency_ms": 10.244,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4470,7 +4470,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.863,
+          "latency_ms": 9.677,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4507,7 +4507,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.903,
+          "latency_ms": 10.331,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4544,7 +4544,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.556,
+          "latency_ms": 12.378,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4581,7 +4581,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.586,
+          "latency_ms": 9.497,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4641,7 +4641,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.137,
+          "latency_ms": 10.066,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4678,7 +4678,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.417,
+          "latency_ms": 9.54,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4715,7 +4715,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.19,
+          "latency_ms": 10.189,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4765,7 +4765,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.518,
+          "latency_ms": 19.448,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4802,7 +4802,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.404,
+          "latency_ms": 11.593,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4839,7 +4839,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.419,
+          "latency_ms": 9.616,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4876,7 +4876,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.273,
+          "latency_ms": 10.223,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4915,7 +4915,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.324,
+          "latency_ms": 10.827,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4929,7 +4929,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 7.596,
+          "latency_ms": 10.571,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4943,7 +4943,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.329,
+          "latency_ms": 3.126,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4982,7 +4982,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.307,
+          "latency_ms": 13.017,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -4996,7 +4996,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.069,
+          "latency_ms": 6.119,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5010,7 +5010,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.503,
+          "latency_ms": 5.227,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5049,7 +5049,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.481,
+          "latency_ms": 18.341,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5063,7 +5063,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.351,
+          "latency_ms": 17.572,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5077,7 +5077,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.649,
+          "latency_ms": 11.518,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5116,7 +5116,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.628,
+          "latency_ms": 12.856,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5130,7 +5130,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.12,
+          "latency_ms": 6.612,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5144,7 +5144,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.704,
+          "latency_ms": 8.418,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5183,7 +5183,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.484,
+          "latency_ms": 22.192,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5197,7 +5197,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.931,
+          "latency_ms": 7.8,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5211,7 +5211,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.244,
+          "latency_ms": 4.628,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5250,7 +5250,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.287,
+          "latency_ms": 12.784,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5264,7 +5264,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.205,
+          "latency_ms": 8.86,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5278,7 +5278,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.435,
+          "latency_ms": 3.544,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5317,7 +5317,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.33,
+          "latency_ms": 18.571,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5331,7 +5331,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.523,
+          "latency_ms": 14.315,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5345,7 +5345,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.525,
+          "latency_ms": 10.968,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5384,7 +5384,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.184,
+          "latency_ms": 13.519,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5398,7 +5398,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.983,
+          "latency_ms": 11.828,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5412,7 +5412,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 12.821,
+          "latency_ms": 16.536,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5451,7 +5451,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.994,
+          "latency_ms": 15.833,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5465,7 +5465,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.109,
+          "latency_ms": 3.708,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5479,7 +5479,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.177,
+          "latency_ms": 5.481,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5518,7 +5518,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.697,
+          "latency_ms": 10.588,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5532,7 +5532,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 7.033,
+          "latency_ms": 7.831,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5546,7 +5546,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.682,
+          "latency_ms": 4.068,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5586,7 +5586,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.993,
+          "latency_ms": 9.875,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5600,7 +5600,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.595,
+          "latency_ms": 7.797,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5614,7 +5614,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.57,
+          "latency_ms": 9.051,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5628,7 +5628,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.358,
+          "latency_ms": 4.085,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5674,7 +5674,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.554,
+          "latency_ms": 9.404,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5688,7 +5688,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.837,
+          "latency_ms": 9.423,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5702,7 +5702,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.389,
+          "latency_ms": 4.777,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5741,7 +5741,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.52,
+          "latency_ms": 10.03,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5755,7 +5755,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.134,
+          "latency_ms": 3.698,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5769,7 +5769,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.261,
+          "latency_ms": 6.557,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5815,7 +5815,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.412,
+          "latency_ms": 10.796,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5829,7 +5829,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 5.775,
+          "latency_ms": 9.208,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5843,7 +5843,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.952,
+          "latency_ms": 8.377,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5883,7 +5883,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.302,
+          "latency_ms": 11.454,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5897,7 +5897,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.72,
+          "latency_ms": 8.968,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5911,7 +5911,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.57,
+          "latency_ms": 5.843,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5925,7 +5925,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.067,
+          "latency_ms": 11.538,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5964,7 +5964,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.391,
+          "latency_ms": 12.211,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5978,7 +5978,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 8.224,
+          "latency_ms": 9.905,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -5992,7 +5992,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.629,
+          "latency_ms": 7.634,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6031,7 +6031,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.844,
+          "latency_ms": 9.992,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6045,7 +6045,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.713,
+          "latency_ms": 11.599,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6059,7 +6059,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.805,
+          "latency_ms": 4.035,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6098,7 +6098,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.696,
+          "latency_ms": 10.02,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6112,7 +6112,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.659,
+          "latency_ms": 7.401,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6126,7 +6126,7 @@
         {
           "mode": "offline",
           "intent": "save_screen",
-          "latency_ms": 2.952,
+          "latency_ms": 3.278,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6165,7 +6165,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.929,
+          "latency_ms": 9.065,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6179,7 +6179,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.88,
+          "latency_ms": 7.137,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6193,7 +6193,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.724,
+          "latency_ms": 8.155,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6232,7 +6232,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.844,
+          "latency_ms": 10.954,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6246,7 +6246,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.155,
+          "latency_ms": 7.548,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6260,7 +6260,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.406,
+          "latency_ms": 7.805,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6299,7 +6299,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.445,
+          "latency_ms": 9.56,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6313,7 +6313,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.163,
+          "latency_ms": 5.922,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6327,7 +6327,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.194,
+          "latency_ms": 6.969,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6366,7 +6366,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.698,
+          "latency_ms": 10.727,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6380,7 +6380,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.68,
+          "latency_ms": 7.13,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6394,7 +6394,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.789,
+          "latency_ms": 2.95,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6439,7 +6439,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.791,
+          "latency_ms": 8.703,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6453,7 +6453,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 8.219,
+          "latency_ms": 9.59,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6467,7 +6467,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.056,
+          "latency_ms": 2.774,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6481,7 +6481,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.153,
+          "latency_ms": 11.843,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6520,7 +6520,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.302,
+          "latency_ms": 8.778,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6534,7 +6534,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 7.183,
+          "latency_ms": 12.92,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6548,7 +6548,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.018,
+          "latency_ms": 3.546,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6587,7 +6587,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 10.077,
+          "latency_ms": 9.984,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6601,7 +6601,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 4.081,
+          "latency_ms": 3.023,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6615,7 +6615,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.925,
+          "latency_ms": 3.555,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6654,7 +6654,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.737,
+          "latency_ms": 10.45,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6668,7 +6668,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.502,
+          "latency_ms": 6.883,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6682,7 +6682,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.665,
+          "latency_ms": 5.209,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6722,7 +6722,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.255,
+          "latency_ms": 13.575,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6736,7 +6736,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 7.16,
+          "latency_ms": 9.617,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6750,7 +6750,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.847,
+          "latency_ms": 8.497,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6764,7 +6764,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.943,
+          "latency_ms": 9.506,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6812,7 +6812,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.307,
+          "latency_ms": 11.297,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6826,7 +6826,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.038,
+          "latency_ms": 6.393,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6840,7 +6840,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.523,
+          "latency_ms": 3.493,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6854,7 +6854,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.173,
+          "latency_ms": 7.792,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6893,7 +6893,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.133,
+          "latency_ms": 13.517,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6907,7 +6907,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.916,
+          "latency_ms": 4.089,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6921,7 +6921,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.057,
+          "latency_ms": 4.345,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6960,7 +6960,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.761,
+          "latency_ms": 9.09,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6974,7 +6974,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 5.905,
+          "latency_ms": 7.105,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -6988,7 +6988,7 @@
         {
           "mode": "offline",
           "intent": "create_alert",
-          "latency_ms": 5.855,
+          "latency_ms": 6.053,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7026,7 +7026,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.252,
+          "latency_ms": 9.963,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7040,7 +7040,7 @@
         {
           "mode": "offline",
           "intent": "explain_match",
-          "latency_ms": 2.94,
+          "latency_ms": 3.029,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7078,7 +7078,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.45,
+          "latency_ms": 8.217,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7092,7 +7092,7 @@
         {
           "mode": "offline",
           "intent": "explain_match",
-          "latency_ms": 2.847,
+          "latency_ms": 2.848,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7130,7 +7130,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.711,
+          "latency_ms": 10.375,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7144,7 +7144,7 @@
         {
           "mode": "offline",
           "intent": "explain_match",
-          "latency_ms": 3.223,
+          "latency_ms": 7.481,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7182,7 +7182,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.097,
+          "latency_ms": 8.305,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7196,7 +7196,7 @@
         {
           "mode": "offline",
           "intent": "explain_miss",
-          "latency_ms": 2.77,
+          "latency_ms": 3.435,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7234,7 +7234,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.805,
+          "latency_ms": 9.915,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7248,7 +7248,7 @@
         {
           "mode": "offline",
           "intent": "explain_miss",
-          "latency_ms": 3.252,
+          "latency_ms": 2.943,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7286,7 +7286,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.566,
+          "latency_ms": 9.443,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7300,7 +7300,7 @@
         {
           "mode": "offline",
           "intent": "explain_miss",
-          "latency_ms": 2.97,
+          "latency_ms": 7.981,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7337,7 +7337,7 @@
         {
           "mode": "offline",
           "intent": "stock_lookup",
-          "latency_ms": 2.932,
+          "latency_ms": 4.428,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7374,7 +7374,7 @@
         {
           "mode": "offline",
           "intent": "stock_lookup",
-          "latency_ms": 3.031,
+          "latency_ms": 3.099,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7411,7 +7411,7 @@
         {
           "mode": "offline",
           "intent": "stock_lookup",
-          "latency_ms": 3.503,
+          "latency_ms": 4.094,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7448,7 +7448,7 @@
         {
           "mode": "offline",
           "intent": "stock_lookup",
-          "latency_ms": 3.235,
+          "latency_ms": 5.202,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7485,7 +7485,7 @@
         {
           "mode": "offline",
           "intent": "define_term",
-          "latency_ms": 3.467,
+          "latency_ms": 4.633,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7522,7 +7522,7 @@
         {
           "mode": "offline",
           "intent": "define_term",
-          "latency_ms": 3.76,
+          "latency_ms": 3.564,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7559,7 +7559,7 @@
         {
           "mode": "offline",
           "intent": "define_term",
-          "latency_ms": 3.252,
+          "latency_ms": 5.884,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7596,7 +7596,7 @@
         {
           "mode": "offline",
           "intent": "define_term",
-          "latency_ms": 3.757,
+          "latency_ms": 3.997,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7633,7 +7633,7 @@
         {
           "mode": "offline",
           "intent": "define_term",
-          "latency_ms": 3.315,
+          "latency_ms": 3.54,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7670,7 +7670,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 3.327,
+          "latency_ms": 3.212,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7707,7 +7707,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 2.805,
+          "latency_ms": 3.254,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7744,7 +7744,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 3.405,
+          "latency_ms": 3.481,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7781,7 +7781,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 3.883,
+          "latency_ms": 3.536,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7818,7 +7818,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 3.374,
+          "latency_ms": 3.434,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7855,7 +7855,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 2.954,
+          "latency_ms": 3.946,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7893,7 +7893,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.342,
+          "latency_ms": 9.691,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7907,7 +7907,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 2.863,
+          "latency_ms": 2.894,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7945,7 +7945,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.104,
+          "latency_ms": 8.914,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -7959,7 +7959,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 3.141,
+          "latency_ms": 3.099,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -7997,7 +7997,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.202,
+          "latency_ms": 19.77,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8011,7 +8011,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 6.301,
+          "latency_ms": 7.064,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -8049,7 +8049,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.1,
+          "latency_ms": 9.457,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8063,7 +8063,7 @@
         {
           "mode": "offline",
           "intent": "refine",
-          "latency_ms": 2.609,
+          "latency_ms": 3.461,
           "first_valid": true,
           "final_valid": true,
           "clarified": true,
@@ -8100,7 +8100,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.815,
+          "latency_ms": 9.051,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8137,7 +8137,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 5.921,
+          "latency_ms": 19.448,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8174,7 +8174,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.92,
+          "latency_ms": 13.141,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8218,7 +8218,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 6.771,
+          "latency_ms": 11.699,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8255,7 +8255,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 7.039,
+          "latency_ms": 9.525,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8292,7 +8292,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.168,
+          "latency_ms": 9.5,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8329,7 +8329,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 8.076,
+          "latency_ms": 8.552,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8366,7 +8366,7 @@
         {
           "mode": "offline",
           "intent": "advice_request",
-          "latency_ms": 3.418,
+          "latency_ms": 3.072,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8403,7 +8403,7 @@
         {
           "mode": "offline",
           "intent": "advice_request",
-          "latency_ms": 3.488,
+          "latency_ms": 7.385,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8440,7 +8440,7 @@
         {
           "mode": "offline",
           "intent": "advice_request",
-          "latency_ms": 3.875,
+          "latency_ms": 3.415,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8477,7 +8477,7 @@
         {
           "mode": "offline",
           "intent": "advice_request",
-          "latency_ms": 3.704,
+          "latency_ms": 3.208,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8514,7 +8514,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.583,
+          "latency_ms": 5.461,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8551,7 +8551,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.509,
+          "latency_ms": 6.2,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8588,7 +8588,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 6.807,
+          "latency_ms": 22.229,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8625,7 +8625,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 2.996,
+          "latency_ms": 9.42,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8662,7 +8662,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.252,
+          "latency_ms": 11.899,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8699,7 +8699,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 2.974,
+          "latency_ms": 7.321,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8736,7 +8736,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.403,
+          "latency_ms": 6.621,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8773,7 +8773,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 2.961,
+          "latency_ms": 5.44,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8821,7 +8821,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.322,
+          "latency_ms": 5.043,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8858,7 +8858,7 @@
         {
           "mode": "offline",
           "intent": "new_screen",
-          "latency_ms": 5.975,
+          "latency_ms": 9.281,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8895,7 +8895,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 2.962,
+          "latency_ms": 5.386,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8932,7 +8932,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.179,
+          "latency_ms": 5.366,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -8969,7 +8969,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.117,
+          "latency_ms": 6.797,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,
@@ -9006,7 +9006,7 @@
         {
           "mode": "offline",
           "intent": "out_of_scope",
-          "latency_ms": 3.398,
+          "latency_ms": 6.1,
           "first_valid": true,
           "final_valid": true,
           "clarified": false,

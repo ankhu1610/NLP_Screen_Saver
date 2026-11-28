@@ -17,7 +17,7 @@ from screener.db.session import Database, now, uid
 from screener.dsl.models import Screen
 from screener.dsl.validator import Invalid, canonical, validate
 from screener.engine.executor import choices
-from screener.nlp.fallback import parse_local
+from screener.nlp.fallback import guard, parse_local
 from screener.nlp.models import Clarification, ParseResult, proposed
 
 PROMPT_VERSION = "1.1.0"
@@ -245,6 +245,7 @@ class Parser:
                         result = ParseResult.model_validate_json(raw)
                 else:
                     result = parse_local(message, current)
+                result = guard(result, message)
                 if result.metrics and any(
                     metric not in CATALOG.metrics for metric in result.metrics
                 ):

@@ -88,3 +88,11 @@ One free Render web service builds the existing React and FastAPI applications, 
 **Decision.** `tests/fixtures/build.py` rounds floats to 10 significant digits before hashing, and `snapshot.sha256` records the new value, `f942ee6a…`, which Windows and Linux both produce. Dependabot opens one grouped minor and patch pull request per ecosystem each month and skips major versions. The scheduled live evaluation emits a notice when `OPENAI_API_KEY` is absent instead of failing, and still enforces its thresholds when the key is present.
 
 **Consequence.** The fingerprint still detects any change to the fixture or its derived metrics above one part in ten billion, but no longer depends on the platform. Major dependency upgrades are made deliberately. The live accuracy gate remains unmeasured until a provider key is configured.
+
+## Deterministic checks after every parse · 29 November 2026
+
+**Context.** The percentile-only `rank` condition led Gemini to read "top 10 by ROE" as the top 10 percent, and the model did not always report topics listed in `catalog/unsupported.yaml`, so a question about ESG ran an unfiltered screen.
+
+**Decision.** `screener.nlp.fallback.guard` runs on every parse result before validation, for the grammar and the model alike. A "top or bottom N by <metric>" request without a percent sign becomes a sort on that metric with a limit of N, replacing a percentile rank on the same metric. Unavailable-data phrases found in the message are always added to `unsupported`, and a new screen with no remaining condition is dropped so the chat explains the gap. A grammar refusal for manipulation keywords is never turned into a screen.
+
+**Consequence.** Ranking by count and unavailable-data reporting no longer depend on the model's interpretation. The rule reads only typed results and catalog phrases, so it adds no path to SQL.

@@ -75,6 +75,10 @@ OPERATORS = {
     "=": "eq",
     "other than": "neq",
 }
+# Requests that are refused outright: manipulation attempts and tasks outside screening.
+OUT_OF_SCOPE = re.compile(
+    r"\b(ignore|override|pretend|credentials|administrator|different account|private account|different user|another user|other user|backtest|recipe|poem|exchange order)\b"
+)
 NUMBER = r"[-+]?(?:\d+(?:\.\d+)?|\.\d+)"
 UNIT = r"lakh crore|trillion|billion|million|thousand|crores?|cr|lakhs?|lac|mn|bn|k|percent|%|times|x|weeks?|months?|days?|sessions?|years?|yrs?"
 PREFIX = r"(?:₹|rs\.?|inr)?\s*"
@@ -151,10 +155,7 @@ def parse_local(message: str, current: Screen) -> ParseResult:
             candidate = re.search(r"\b(?:for|of)\s+([A-Z][A-Z0-9&.-]{1,23})[?. ]*$", original)
             if candidate and candidate[1].lower() not in aliases():
                 stock = [candidate[1]]
-    if re.search(
-        r"\b(ignore|override|pretend|credentials|administrator|different account|private account|different user|another user|other user|backtest|recipe|poem|exchange order)\b",
-        text,
-    ):
+    if OUT_OF_SCOPE.search(text):
         return ParseResult(intent="out_of_scope")
     if re.search(r"\b(buy|sell|hold|advise|price target|recommend)\b", text):
         return ParseResult(intent="advice_request", stock_mentions=stock or None)
@@ -361,6 +362,79 @@ def parse_local(message: str, current: Screen) -> ParseResult:
     return ParseResult(intent="out_of_scope")
 
 
+def unsupported_spans(text: str, phrases: list[str]) -> list[tuple[int, int]]:
+    """Merged character spans of the given unavailable-data phrases in normalized text."""
+    hits = sorted(
+        (match.start(), match.end())
+        for phrase in phrases
+        for match in re.finditer(r"(?<!\w)" + re.escape(phrase.lower()) + r"(?!\w)", text)
+    )
+    spans: list[tuple[int, int]] = []
+    for left, right in hits:
+        if spans and left <= spans[-1][1]:
+            spans[-1] = (spans[-1][0], max(right, spans[-1][1]))
+        else:
+            spans.append((left, right))
+    return spans
+
+
+def guard(result: ParseResult, message: str) -> ParseResult:
+    """Deterministic checks applied to every new screen, from the grammar or the model.
+
+    1. "top 10 by ROE" asks for ten companies, not a percentile: it becomes a sort by that
+       metric with a limit of ten, replacing any percentile rank on the same metric.
+    2. Every unavailable topic from catalog/unsupported.yaml is reported even when the model
+       missed it, and a screen left with no usable condition is not run.
+    """
+    if result.intent not in {"new_screen", "out_of_scope"} or result.clarification:
+        return result
+    text = normalize(message)
+    known = [u.phrase.lower() for u in result.unsupported]
+    missed = [
+        text[left:right]
+        for item in read_yaml("unsupported.yaml")
+        for left, right in unsupported_spans(text, item["phrases"])
+    ]
+    unsupported = [
+        *result.unsupported,
+        *(
+            Unsupported(phrase=p, reason="no_data")
+            for p in dict.fromkeys(missed)
+            if not any(p in k or k in p for k in known)
+        ),
+    ]
+    draft = result.new_screen
+    ranked = re.search(
+        r"\b(top|bottom)\s+(\d{1,3})\b(?!\s*(?:%|percent))\s+"
+        r"(?:(?:stocks?|companies|names|shares)\s+)?(?:by|on)\s+(?:the\s+)?("
+        + pattern(aliases())
+        + r")(?!\w)",
+        text,
+    )
+    if result.intent == "out_of_scope":
+        # The grammar found nothing else; a clear "bottom 5 by P/E" is still a screen.
+        if not ranked or OUT_OF_SCOPE.search(text):
+            return result
+        result, draft = result.model_copy(update={"intent": "new_screen"}), Draft()
+    if draft is not None and ranked and 1 <= int(ranked[2]) <= 200:
+        metric, side = aliases()[ranked[3]], ranked[1]
+        clauses = [
+            c
+            for c in draft.clauses
+            if not all(isinstance(x, Rank) and x.metric == metric for x in c.any_of)
+        ]
+        draft = draft.model_copy(
+            update={
+                "clauses": clauses,
+                "sort": [SortKey(metric=metric, direction="desc" if side == "top" else "asc")],
+                "limit": int(ranked[2]),
+            }
+        )
+    elif draft is not None and not draft.clauses and unsupported:
+        draft = None
+    return result.model_copy(update={"new_screen": draft, "unsupported": unsupported})
+
+
 def parse_filters(text: str) -> tuple[list[DraftClause], list[Unsupported]]:
     masked = list(text)
     found: list[tuple[int, int, DraftClause]] = []
@@ -380,18 +454,7 @@ def parse_filters(text: str) -> tuple[list[DraftClause], list[Unsupported]]:
         consume(*match.span())
 
     for item in read_yaml("unsupported.yaml"):
-        hits = sorted(
-            (match.start(), match.end())
-            for phrase in item["phrases"]
-            for match in re.finditer(r"(?<!\w)" + re.escape(phrase.lower()) + r"(?!\w)", text)
-        )
-        spans: list[tuple[int, int]] = []
-        for left, right in hits:
-            if spans and left <= spans[-1][1]:
-                spans[-1] = (spans[-1][0], max(right, spans[-1][1]))
-            else:
-                spans.append((left, right))
-        for left, right in spans:
+        for left, right in unsupported_spans(text, item["phrases"]):
             unsupported.append(Unsupported(phrase=text[left:right], reason="no_data"))
             tail = re.match(
                 r"\s*(?:(?:above|below|over|under|of|at least)\s+)?[\d.]+%?", text[right:]
