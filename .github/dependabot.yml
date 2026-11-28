@@ -1,5 +1,31 @@
 version: 2
+# One grouped pull request per ecosystem each month, for minor and patch releases only.
+# Major versions can break the app and are upgraded deliberately, not automatically.
 updates:
-  - {package-ecosystem: pip, directory: /backend, schedule: {interval: weekly}}
-  - {package-ecosystem: npm, directory: /frontend, schedule: {interval: weekly}}
-  - {package-ecosystem: github-actions, directory: /, schedule: {interval: weekly}}
+  - package-ecosystem: pip
+    directory: /backend
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 2
+    groups:
+      backend: {update-types: [minor, patch]}
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 2
+    groups:
+      frontend: {update-types: [minor, patch]}
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 2
+    groups:
+      actions: {update-types: [minor, patch]}
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

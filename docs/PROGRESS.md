@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## First hosted CI run · 28 November 2026
+
+After the push to GitHub, "Verify screener" failed at `make bootstrap check` on `main` and on all eleven Dependabot pull requests. Reproducing the step on Linux in the API image showed one failure, `test_sorted_snapshot_matches_reviewed_fingerprint`, with every other backend and frontend check passing. A field-by-field comparison of the day-one fixture snapshot found one difference between Windows (Python 3.14.6) and Linux (Python 3.13.18), both with numpy 2.5.5 and pandas 3.1.1: `avg_traded_value_20d` for two companies differed in the 16th significant digit, for example 3993286854.049877 against 3993286854.049876 for FX39. The fingerprint now rounds floats to 10 significant digits and produced `f942ee6a…` on both systems; the backend suite passed on both. Dependabot now opens monthly grouped minor and patch updates only, and the scheduled live evaluation reports a notice instead of failing when no provider key is configured. The later CI steps (Compose stack, browser journeys, security scans, load test) have not yet run on GitHub.
+
 ## Free deployment with nightly NIFTY 50 data · 28 November 2026
 
 A clean checkout of commit `d0cd766`, run as the Render Blueprint runs it (one process, a fresh SQLite file, fixture data), passed every Project 6 requirement through the API: the example query returned six companies with assumption chips, an injected metric was rejected, every row carried evidence, the FX07 why-not explanation, chat refinement and undo, saving a screen and an alert, and the daily and weekly movers answers. Publishing fixture day two produced one alert event and one notification for FX07. The same checkout passed 51 backend tests, lint, strict mypy and the production build, and gitleaks found no leaks in the four commits.
