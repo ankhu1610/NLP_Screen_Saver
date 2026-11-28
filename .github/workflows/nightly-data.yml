@@ -21,7 +21,7 @@ jobs:
       LOCAL_DB: ${{ github.workspace }}/data/local/build.sqlite3
       PACKAGED: ${{ github.workspace }}/data/local/nifty50.sqlite3
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with: {version: '0.13.10'}
       - uses: actions/setup-python@v5
