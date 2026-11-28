@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## Everyday comparison words · 28 November 2026
+
+On the live demo, "give me roe more than 40% stocks" returned the help hint, and "roe more than 20% and pe less than 25" silently kept only the P/E condition, because the offline grammar had no entry for "more than". The grammar now also accepts "more than", "exceeding", "in excess of", "no more than", "not more than", "not less than", "fewer than" and "lesser than"; "up to" stays reserved for result limits. A new parser test covers seven phrasings, including the dropped-condition case. The 200-case offline evaluation was unchanged at 186 passed, 98.5% intent accuracy and 93.9% exact screen match, and the backend suite passed on Linux with 60 tests.
+
 ## First hosted CI run · 28 November 2026
 
 After the push to GitHub, "Verify screener" failed at `make bootstrap check` on `main` and on all eleven Dependabot pull requests. Reproducing the step on Linux in the API image showed one failure, `test_sorted_snapshot_matches_reviewed_fingerprint`, with every other backend and frontend check passing. A field-by-field comparison of the day-one fixture snapshot found one difference between Windows (Python 3.14.6) and Linux (Python 3.13.18), both with numpy 2.5.5 and pandas 3.1.1: `avg_traded_value_20d` for two companies differed in the 16th significant digit, for example 3993286854.049877 against 3993286854.049876 for FX39. The fingerprint now rounds floats to 10 significant digits and produced `f942ee6a…` on both systems; the backend suite passed on both. Dependabot now opens monthly grouped minor and patch updates only, and the scheduled live evaluation reports a notice instead of failing when no provider key is configured. The later CI steps (Compose stack, browser journeys, security scans, load test) have not yet run on GitHub.
