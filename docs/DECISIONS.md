@@ -56,3 +56,11 @@ One free Render web service builds the existing React and FastAPI applications, 
 **Decision.** A fixed grammar in `engine/daily_movers.py` recognises daily-performance questions before the parser runs, so the language model is never involved. The one-day change and traded value are computed from the two latest universe-wide sessions in `prices_daily`, read through the application role because the read-only role is limited to the snapshot and annual financials. The other four measures come from existing snapshot metrics through `CATALOG.column()`. The universe follows the current screen and the screen itself is left unchanged. Questions containing advice words or a single stock symbol keep their existing intents, and the reply avoids recommendation language.
 
 **Consequence.** No schema, fixture, API contract or dependency changed. The answer is text in the chat thread; the structured report is also streamed as a `daily_movers` event for future UI use.
+
+## Movers fixed to the NIFTY 50 with data-quality exclusions · 28 November 2026
+
+**Context.** The project owner asked to focus on the NIFTY 50, keep the answers robust and keep the app deployable at no cost. On real data the weekly comparison reported Tech Mahindra at −50.5% because the price feed had not adjusted a bonus issue.
+
+**Decision.** Daily and weekly movers always use the NIFTY 50. A stock is left out of every movers list, and named in the answer, when the latest published run flagged it `large_adjusted_move` or when it moved more than 40% in one session inside the compared window; the threshold matches the ETL check. Weekly measures require a price on every session of both weeks and on the close each week starts from. Weeks are calendar weeks of observed sessions, so holiday weeks compare fewer sessions and up days are reported out of the sessions held.
+
+**Consequence.** A genuine move above 40% is also excluded until the next run clears it, which errs towards omission over a false ranking. The feature needs no dependency, model call, schema change or background service, so it runs unchanged on the free single-process SQLite deployment.
