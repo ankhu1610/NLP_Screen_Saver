@@ -114,3 +114,11 @@ def test_install_without_a_valid_repository_never_calls_the_network(db, tmp_path
         cfg = settings(db, target, data_snapshot_repo=repo)
         assert install(cfg, github(b"", seen)) == "fixture"
         assert seen == []
+
+
+def test_package_enforces_the_minimum_number_of_stocks(db, tmp_path) -> None:
+    source = live_copy(db, tmp_path)
+    info = package(source, tmp_path / "ok.sqlite3", min_total=40)
+    assert info["total"] == 40 and info["stocks"] >= 10
+    with pytest.raises(SnapshotError, match="only 40 stocks published, need 450"):
+        package(source, tmp_path / "small.sqlite3", min_total=450)

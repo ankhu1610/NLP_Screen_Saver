@@ -26,6 +26,49 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; NLScreener/1.0)"}
 CACHE = ROOT / "data/raw"
 
 
+class Breaker:
+    """Stops a live run only when the provider keeps failing after cooling down.
+
+    Five consecutive failures pause the run so a brief outage or rate limit can clear; the
+    run stops, keeping the previous snapshot, only when failures return after three pauses.
+    A single bad ticker never stops the run: its data is flagged missing and the run goes on.
+    """
+
+    def __init__(
+        self,
+        limit: int = 5,
+        cooldowns: int = 3,
+        pause: float = 120.0,
+        sleep: Any = time.sleep,
+    ) -> None:
+        self.limit, self.cooldowns, self.pause, self.sleep = limit, cooldowns, pause, sleep
+        self.consecutive = 0
+        self.used = 0
+
+    def success(self) -> None:
+        self.consecutive = 0
+
+    def failure(self) -> None:
+        self.consecutive += 1
+        if self.consecutive < self.limit:
+            return
+        if self.used >= self.cooldowns:
+            raise RuntimeError(
+                f"Provider failures persisted after {self.cooldowns} pauses. "
+                "Previous snapshot retained."
+            )
+        self.used += 1
+        logging.getLogger(__name__).warning(
+            "%d consecutive provider failures; pausing %.0f s (pause %d of %d)",
+            self.consecutive,
+            self.pause,
+            self.used,
+            self.cooldowns,
+        )
+        self.sleep(self.pause)
+        self.consecutive = 0
+
+
 def amfi_buckets(as_of: date) -> dict[str, str]:
     """Read the most recently completed half year's AMFI classification by ISIN."""
     end = date(as_of.year, 6, 30) if as_of.month > 6 else date(as_of.year - 1, 12, 31)
@@ -228,7 +271,7 @@ def live(universe: str = "NIFTY500") -> tuple[list[SecurityData], pd.Series]:
     except (httpx.HTTPError, ValueError, zipfile.BadZipFile):
         bhav = pd.DataFrame()
     stocks = []
-    failures = 0
+    breaker = Breaker()
     for r in members.to_dict("records"):
         symbol = str(r["Symbol"])
         ticker = symbol + ".NS"
@@ -285,7 +328,7 @@ def live(universe: str = "NIFTY500") -> tuple[list[SecurityData], pd.Series]:
                             ),
                         )
                     cache.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
-                    failures = 0
+                    breaker.success()
                     break
                 except Exception as error:
                     if (
@@ -293,16 +336,12 @@ def live(universe: str = "NIFTY500") -> tuple[list[SecurityData], pd.Series]:
                     ) and attempt < 3:
                         time.sleep(30 * 2**attempt)
                         continue
-                    failures += 1
                     logging.getLogger(__name__).warning(
                         "Financial data unavailable for %s (%s)", symbol, type(error).__name__
                     )
                     flags.append(("revenue_fy", "provider_unavailable", None))
+                    breaker.failure()
                     break
-            if failures >= 5:
-                raise RuntimeError(
-                    "Five consecutive provider failures. Previous snapshot retained."
-                )
             time.sleep(1)
         dividends = [
             {"ex_date": d.date().isoformat(), "amount": float(v)}

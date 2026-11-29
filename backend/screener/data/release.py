@@ -35,8 +35,11 @@ class SnapshotError(Exception):
     """The snapshot is missing, unreadable or fails a check."""
 
 
-def verify(path: Path) -> dict[str, Any]:
-    """Check that a file is a published live NIFTY 50 database and summarise it."""
+def verify(path: Path, min_total: int = 0) -> dict[str, Any]:
+    """Check that a file is a published live database covering the NIFTY 50 and summarise it.
+
+    `min_total` sets how many stocks the whole snapshot must hold (450 for the NIFTY 500 run).
+    """
     if not path.is_file() or path.stat().st_size == 0:
         raise SnapshotError(f"{path} is missing or empty")
     try:
@@ -59,19 +62,28 @@ def verify(path: Path) -> dict[str, Any]:
             "SELECT COUNT(*) FROM metrics_snapshot WHERE index_codes LIKE '%NIFTY50%'"
         ).fetchone()[0]
         sessions = conn.execute("SELECT COUNT(DISTINCT trade_date) FROM prices_daily").fetchone()[0]
+        total = conn.execute("SELECT COUNT(*) FROM metrics_snapshot").fetchone()[0]
     except sqlite3.Error as exc:
         raise SnapshotError(f"unexpected database layout: {exc}") from exc
     finally:
         conn.close()
     if stocks < MIN_STOCKS:
         raise SnapshotError(f"only {stocks} NIFTY 50 stocks published, need {MIN_STOCKS}")
+    if total < min_total:
+        raise SnapshotError(f"only {total} stocks published, need {min_total}")
     if sessions < MIN_SESSIONS:
         raise SnapshotError(f"only {sessions} price sessions, need {MIN_SESSIONS}")
     age = (date.today() - date.fromisoformat(str(as_of)[:10])).days
-    return {"data_as_of": str(as_of)[:10], "age_days": age, "stocks": stocks, "sessions": sessions}
+    return {
+        "data_as_of": str(as_of)[:10],
+        "age_days": age,
+        "total": total,
+        "stocks": stocks,
+        "sessions": sessions,
+    }
 
 
-def package(source: Path, out: Path) -> dict[str, Any]:
+def package(source: Path, out: Path, min_total: int = 0) -> dict[str, Any]:
     """Write a compact single-file copy of a published database and verify it."""
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)
@@ -81,7 +93,7 @@ def package(source: Path, out: Path) -> dict[str, Any]:
         conn.execute("VACUUM INTO ?", (str(out),))
     finally:
         conn.close()
-    return verify(out)
+    return verify(out, min_total)
 
 
 def download(repo: str, dest: Path, token: str | None, client: httpx.Client) -> None:
@@ -129,7 +141,10 @@ def install(cfg: Settings, client: httpx.Client | None = None) -> str:
         for leftover in (target, *_sidecars(target)):
             leftover.unlink(missing_ok=True)
         os.replace(staged, target)
-        _log(f"Installed live NIFTY 50 data as of {info['data_as_of']} ({info['stocks']} stocks).")
+        _log(
+            f"Installed live data as of {info['data_as_of']}: {info['total']} stocks, "
+            f"{info['stocks']} of them in the NIFTY 50."
+        )
         if info["age_days"] > 5:
             _log(f"The data is {info['age_days']} days old; check the nightly data workflow.")
         return "live"
@@ -168,13 +183,14 @@ def main() -> None:
     pack = sub.add_parser("package", help="copy and verify a published database")
     pack.add_argument("source", type=Path)
     pack.add_argument("out", type=Path)
+    pack.add_argument("--min-total", type=int, default=0, help="stocks the snapshot must hold")
     check = sub.add_parser("verify", help="verify a packaged database")
     check.add_argument("path", type=Path)
     sub.add_parser("install", help="download the nightly database or fall back to the fixture")
     args = cli.parse_args()
     try:
         if args.action == "package":
-            print(json.dumps(package(args.source, args.out)))
+            print(json.dumps(package(args.source, args.out, args.min_total)))
         elif args.action == "verify":
             print(json.dumps(verify(args.path)))
         else:

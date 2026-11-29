@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## Nightly NIFTY 500 data · 29 November 2026
+
+The nightly workflow now loads the NIFTY 500 and publishes it to the same release asset, falling back to the NIFTY 50 when the NIFTY 500 run fails its coverage checks. The two earlier full-universe attempts on this Windows host stopped on five consecutive `CertificateVerifyError` responses, the same certificate failure this host later showed for api.github.com, while the NIFTY 50 load ran in 136 seconds on GitHub's runners. The live loader's breaker now pauses 120 seconds after five consecutive provider failures and stops only when failures persist after three pauses; a single failed ticker is flagged and the run continues. Packaging accepts a minimum stock count, 450 for the NIFTY 500 and 45 for the fallback, beside the existing NIFTY 50 check. The job timeout rose from 30 to 120 minutes. New tests cover the breaker with a fake clock and the minimum count. The first NIFTY 500 run on GitHub has not happened yet; its duration and coverage are unmeasured.
+
 ## Top-N rankings and unavailable data · 29 November 2026
 
 Testing 26 prompts on the live demo found two weak spots. Gemini read "Top 10 by return on equity" as the top 10 percent and returned two stocks, and the grammar set a limit of ten without sorting by ROE. "Companies with strong ESG scores and good management" listed all 39 stocks without saying the data was unavailable. A deterministic `guard` now runs after either parser: "top/bottom N by <metric>" without a percent sign becomes a sort with a limit of N, and every topic in `catalog/unsupported.yaml` is reported, with no screen run when nothing usable remains. ESG, sustainability and management-quality phrases were added to that catalog. Requests the grammar refuses as manipulation stay refused. Five new tests cover the grammar and model paths, a mixed question, a manipulation attempt and the chat reply. The offline evaluation was unchanged at 186 of 200 with zero adversarial state changes, the backend suite passed with 68 tests on Windows and Linux, and all ten Chromium journeys passed.
@@ -32,7 +36,7 @@ Chat questions such as "top performing stock of the day" previously fell back to
 
 ## Public demo preparation · 26 November 2026
 
-The [Render configuration](../render.yaml) passed local validation against the provider’s Blueprint schema. The shared project check passed with 40 backend tests, and all ten Chromium journeys passed. One journey opened Swagger, started a fresh demo session and executed the example screen to retrieve five rows. The local screener was restarted with the updated documentation assets. Public provisioning requires the project owner to connect a Git repository and deploy the Blueprint in their Render workspace. [Publishing steps](../README.md#deploy-for-free-with-real-nifty-50-data)
+The [Render configuration](../render.yaml) passed local validation against the provider’s Blueprint schema. The shared project check passed with 40 backend tests, and all ten Chromium journeys passed. One journey opened Swagger, started a fresh demo session and executed the example screen to retrieve five rows. The local screener was restarted with the updated documentation assets. Public provisioning requires the project owner to connect a Git repository and deploy the Blueprint in their Render workspace. [Publishing steps](../README.md#deploy-for-free-with-real-nifty-500-data)
 
 ## 26 November 2026
 

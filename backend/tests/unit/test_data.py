@@ -92,3 +92,21 @@ def test_republish_is_atomic_and_coverage_loss_retains_old_snapshot(
     stocks, b = fixture(2)
     assert publish(db, stocks, b, "fixture")["status"] == "published"
     assert publish(db, stocks, b, "fixture")["status"] == "no_new_data"
+
+
+def test_provider_breaker_pauses_before_it_stops_and_single_failures_never_stop() -> None:
+    from screener.data.providers.live import Breaker
+
+    pauses: list[float] = []
+    breaker = Breaker(limit=5, cooldowns=3, pause=120, sleep=pauses.append)
+    for _ in range(200):  # an isolated bad ticker between good ones never adds up
+        breaker.failure()
+        breaker.success()
+    assert pauses == []
+    for _ in range(15):  # three bursts of five: each one pauses, then the run continues
+        breaker.failure()
+    assert pauses == [120, 120, 120]
+    for _ in range(4):
+        breaker.failure()
+    with pytest.raises(RuntimeError, match="after 3 pauses"):
+        breaker.failure()

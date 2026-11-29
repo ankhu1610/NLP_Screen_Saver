@@ -96,3 +96,11 @@ One free Render web service builds the existing React and FastAPI applications, 
 **Decision.** `screener.nlp.fallback.guard` runs on every parse result before validation, for the grammar and the model alike. A "top or bottom N by <metric>" request without a percent sign becomes a sort on that metric with a limit of N, replacing a percentile rank on the same metric. Unavailable-data phrases found in the message are always added to `unsupported`, and a new screen with no remaining condition is dropped so the chat explains the gap. A grammar refusal for manipulation keywords is never turned into a screen.
 
 **Consequence.** Ranking by count and unavailable-data reporting no longer depend on the model's interpretation. The rule reads only typed results and catalog phrases, so it adds no path to SQL.
+
+## NIFTY 500 in the nightly release with a NIFTY 50 fallback · 29 November 2026
+
+**Context.** The project owner asked to extend real data from the NIFTY 50 to the NIFTY 500. Earlier full-universe runs on the development host stopped at the five-failure breaker on certificate errors from that host's network; the hosted NIFTY 50 run had no such errors.
+
+**Decision.** The nightly job loads the NIFTY 500 with the existing 90% core-coverage gate and packages it with a 450-stock minimum. If that load fails, it rebuilds and publishes the NIFTY 50 with a 45-stock minimum. The breaker pauses 120 seconds after five consecutive failures and stops after three unsuccessful pauses. The release tag and asset names stay `nifty50-data` and `nifty50.sqlite3` so deployed services keep finding them. Market-mover answers remain scoped to the NIFTY 50 as decided earlier; screens use the NIFTY 500.
+
+**Consequence.** The free site serves about ten times as many stocks after a successful run and never regresses to stale data when the larger load fails. A night with a long provider outage still publishes nothing and keeps the previous file.
