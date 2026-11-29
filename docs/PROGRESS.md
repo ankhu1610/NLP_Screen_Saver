@@ -1,5 +1,9 @@
 # Implementation and verification
 
+## First NIFTY 500 run · 29 November 2026
+
+The manually started nightly run on 29 November published the NIFTY 500 rather than the fallback: 501 stocks with 496 price sessions as of 27 November, in a 26.6 MB file, about 19 minutes from start to upload. A download of the published file showed exactly 50 NIFTY 50 and 100 NIFTY 100 members, no stale rows, and non-empty ROE, debt-to-equity and revenue growth for 97.2%, 96.6% and 98.6% of stocks. The release notes reported 501 NIFTY 50 stocks because the packaging check matched the text NIFTY50 inside NIFTY500; it now tests exact list membership, and a regression test fails under the old query. The backend suite passed with 71 tests on Windows and Linux.
+
 ## Nightly NIFTY 500 data · 29 November 2026
 
 The nightly workflow now loads the NIFTY 500 and publishes it to the same release asset, falling back to the NIFTY 50 when the NIFTY 500 run fails its coverage checks. The two earlier full-universe attempts on this Windows host stopped on five consecutive `CertificateVerifyError` responses, the same certificate failure this host later showed for api.github.com, while the NIFTY 50 load ran in 136 seconds on GitHub's runners. The live loader's breaker now pauses 120 seconds after five consecutive provider failures and stops only when failures persist after three pauses; a single failed ticker is flagged and the run continues. Packaging accepts a minimum stock count, 450 for the NIFTY 500 and 45 for the fallback, beside the existing NIFTY 50 check. The job timeout rose from 30 to 120 minutes. New tests cover the breaker with a fake clock and the minimum count. The first NIFTY 500 run on GitHub has not happened yet; its duration and coverage are unmeasured.

@@ -58,8 +58,10 @@ def verify(path: Path, min_total: int = 0) -> dict[str, Any]:
         source, as_of = run
         if source != "live":
             raise SnapshotError(f"latest published run uses {source} data, not live data")
+        # Exact list membership: a text match on NIFTY50 would also count every NIFTY500 row.
         stocks = conn.execute(
-            "SELECT COUNT(*) FROM metrics_snapshot WHERE index_codes LIKE '%NIFTY50%'"
+            "SELECT COUNT(*) FROM metrics_snapshot WHERE EXISTS "
+            "(SELECT 1 FROM json_each(index_codes) WHERE value = 'NIFTY50')"
         ).fetchone()[0]
         sessions = conn.execute("SELECT COUNT(DISTINCT trade_date) FROM prices_daily").fetchone()[0]
         total = conn.execute("SELECT COUNT(*) FROM metrics_snapshot").fetchone()[0]

@@ -122,3 +122,11 @@ def test_package_enforces_the_minimum_number_of_stocks(db, tmp_path) -> None:
     assert info["total"] == 40 and info["stocks"] >= 10
     with pytest.raises(SnapshotError, match="only 40 stocks published, need 450"):
         package(source, tmp_path / "small.sqlite3", min_total=450)
+
+
+def test_nifty500_rows_are_not_counted_as_nifty50(db, tmp_path) -> None:
+    source = live_copy(db, tmp_path)
+    with sqlite3.connect(source) as conn:
+        conn.execute("UPDATE metrics_snapshot SET index_codes = '[\"NIFTY500\"]'")
+    with pytest.raises(SnapshotError, match="only 0 NIFTY 50 stocks"):
+        package(source, tmp_path / "out.sqlite3")
