@@ -16,7 +16,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "httpx>=0.28,<1", "hypothesis>=6.140,<6.150", "mypy>=1.15,<3", "pre-commit>=4.2,<6",
+    "httpx>=0.28,<1", "hypothesis>=6.140,<6.171", "mypy>=1.15,<3", "pre-commit>=4.2,<6",
     "pytest>=8.3,<10", "ruff>=0.11,<1", "types-pyyaml>=6,<7",
 ]
 
