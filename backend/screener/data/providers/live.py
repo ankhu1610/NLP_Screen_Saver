@@ -190,7 +190,45 @@ def bhavcopy(day: date) -> pd.DataFrame:
     )
 
 
-def statements(frames: list[pd.DataFrame], mapping: dict[str, list[str]]) -> list[dict[str, Any]]:
+def _positive(value: Any) -> float | None:
+    if value is None:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) and number > 0 else None
+
+
+def fill_missing_eps(
+    rows: list[dict[str, Any]], shares_fallback: float | None = None
+) -> list[dict[str, Any]]:
+    """Derive missing eps_diluted from net_income when Yahoo omits statement EPS."""
+    known = [
+        (date.fromisoformat(row["period_end"]), sh)
+        for row in rows
+        if (sh := _positive(row.get("shares_out"))) is not None
+    ]
+    fallback = _positive(shares_fallback)
+    for row in rows:
+        if row.get("eps_diluted") is None and row.get("net_income") is not None:
+            # Prefer current shares_fallback so EPS matches split/bonus-adjusted prices and dividends.
+            shares = fallback or _positive(row.get("shares_out"))
+            if shares is None and known:
+                end = date.fromisoformat(row["period_end"])
+                shares = min(known, key=lambda item: abs((item[0] - end).days))[1]
+            if shares is not None:
+                eps = float(row["net_income"]) / shares
+                if math.isfinite(eps):
+                    row["eps_diluted"] = eps
+    return rows
+
+
+def statements(
+    frames: list[pd.DataFrame],
+    mapping: dict[str, list[str]],
+    shares_fallback: float | None = None,
+) -> list[dict[str, Any]]:
     periods = sorted(set().union(*(frame.columns for frame in frames)), reverse=True)
     rows = []
     for period in periods:
@@ -212,7 +250,7 @@ def statements(frames: list[pd.DataFrame], mapping: dict[str, list[str]]) -> lis
             )
             row[k] = abs(value) if k == "capex" and value is not None else value
         rows.append(row)
-    return rows
+    return fill_missing_eps(rows, shares_fallback)
 
 
 def history(tickers: list[str]) -> dict[str, pd.DataFrame]:
@@ -297,6 +335,9 @@ def live(universe: str = "NIFTY500") -> tuple[list[SecurityData], pd.Series]:
         )
         if cache.exists():
             data = json.loads(cache.read_text(encoding="utf-8"))
+            annual_shares = data["years"][0].get("shares_out") if data["years"] else None
+            fill_missing_eps(data["years"], data["shares"])
+            fill_missing_eps(data["quarters"], data["shares"] or annual_shares)
         else:
             data = {
                 "years": [],
@@ -316,17 +357,23 @@ def live(universe: str = "NIFTY500") -> tuple[list[SecurityData], pd.Series]:
                     )
                     if info.get("financialCurrency") == "INR":
                         fields = read_yaml("yf_fields.yaml")
-                        data.update(
-                            years=statements([t.income_stmt, t.balance_sheet, t.cashflow], fields),
-                            quarters=statements(
-                                [
-                                    t.quarterly_income_stmt,
-                                    t.quarterly_balance_sheet,
-                                    t.quarterly_cashflow,
-                                ],
-                                fields,
-                            ),
+                        shares = info.get("sharesOutstanding")
+                        years = statements(
+                            [t.income_stmt, t.balance_sheet, t.cashflow],
+                            fields,
+                            shares_fallback=shares,
                         )
+                        annual_shares = years[0].get("shares_out") if years else None
+                        quarters = statements(
+                            [
+                                t.quarterly_income_stmt,
+                                t.quarterly_balance_sheet,
+                                t.quarterly_cashflow,
+                            ],
+                            fields,
+                            shares_fallback=shares or annual_shares,
+                        )
+                        data.update(years=years, quarters=quarters)
                     cache.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
                     breaker.success()
                     break

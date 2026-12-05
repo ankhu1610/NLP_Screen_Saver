@@ -1,13 +1,15 @@
 from pathlib import Path
 
+import pandas as pd
 import pytest
 from sqlalchemy import select
 
-from screener.catalog import CATALOG
+from screener.catalog import CATALOG, read_yaml
 from screener.data.etl.derive import annual_change, streak, trailing
 from screener.data.etl.indicators import technical
 from screener.data.etl.snapshot import build, publish
 from screener.data.providers.fixture import fixture
+from screener.data.providers.live import statements
 from screener.db import models as m
 from screener.db.session import Database
 from tests.fixtures.build import snapshot_hash
@@ -110,3 +112,43 @@ def test_provider_breaker_pauses_before_it_stops_and_single_failures_never_stop(
         breaker.failure()
     with pytest.raises(RuntimeError, match="after 3 pauses"):
         breaker.failure()
+
+
+def test_statements_derive_missing_eps_and_preserve_reported_values() -> None:
+    fields = read_yaml("yf_fields.yaml")
+    periods = [pd.Timestamp("2026-09-30"), pd.Timestamp("2026-06-30"), pd.Timestamp("2025-12-31")]
+    inc = pd.DataFrame(
+        {
+            periods[0]: [100.0, 20.0, None],
+            periods[1]: [90.0, -15.0, None],
+            periods[2]: [80.0, 16.0, 42.5],
+        },
+        index=["Total Revenue", "Net Income", "Diluted EPS"],
+    )
+    bal = pd.DataFrame(
+        {
+            periods[0]: [5.0],
+            periods[2]: [4.0],
+        },
+        index=["Ordinary Shares Number"],
+    )
+
+    # Current share count takes precedence so derived EPS matches post-action prices.
+    rows = statements([inc, bal], fields, shares_fallback=10.0)
+    assert [r["eps_diluted"] for r in rows] == pytest.approx([2.0, -1.5, 42.5])
+
+    # Without shares_fallback, Q2 (June) borrows the nearest balance-sheet share count (Sept).
+    rows_bal = statements([inc, bal], fields)
+    assert [r["eps_diluted"] for r in rows_bal] == pytest.approx([4.0, -3.0, 42.5])
+
+    # Without any positive share count, missing EPS stays None rather than failing.
+    rows_no_shares = statements([inc], fields, shares_fallback=0)
+    assert rows_no_shares[0]["eps_diluted"] is None and rows_no_shares[2]["eps_diluted"] == 42.5
+
+
+def test_publish_skips_constituents_with_empty_price_frames(db: Database) -> None:
+    stocks, b = fixture()
+    stocks[0].bars = pd.DataFrame()
+    report = publish(db, stocks, b, "fixture", force=True)
+    assert report["status"] == "published"
+    assert report["rows_written"] == len(stocks) - 1

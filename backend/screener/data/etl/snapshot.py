@@ -223,25 +223,26 @@ def publish(
                         for i in s.indices
                     ],
                 )
-                bulk(
-                    conn,
-                    m.prices,
-                    [
-                        {
-                            "symbol": s.symbol,
-                            "trade_date": d.date().isoformat(),
-                            "open": float(o),
-                            "high": float(h),
-                            "low": float(low),
-                            "close": float(c),
-                            "volume": float(v),
-                            "source": s.source,
-                        }
-                        for d, o, h, low, c, v in s.bars[
-                            ["open", "high", "low", "close", "volume"]
-                        ].itertuples()
-                    ],
-                )
+                if not s.bars.empty:
+                    bulk(
+                        conn,
+                        m.prices,
+                        [
+                            {
+                                "symbol": s.symbol,
+                                "trade_date": d.date().isoformat(),
+                                "open": float(o),
+                                "high": float(h),
+                                "low": float(low),
+                                "close": float(c),
+                                "volume": float(v),
+                                "source": s.source,
+                            }
+                            for d, o, h, low, c, v in s.bars[
+                                ["open", "high", "low", "close", "volume"]
+                            ].itertuples()
+                        ],
+                    )
                 for table, records in [
                     (m.annual, s.annual),
                     (m.quarterly, s.quarters),
